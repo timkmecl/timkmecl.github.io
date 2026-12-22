@@ -1,12 +1,581 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta http-equiv="refresh" content="0; URL=https://github.com/timkmecl">
-	<title>Tim Kmecl</title>
+<meta charset="utf-8">
+<title>Tim Kmecl — LLMs, ML &amp; Applied Statistics</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tim Kmecl — MSc Computer Science &amp; Mathematics, Ljubljana. I build with language models and test claims with statistics. Applied AI and machine learning: chatgpt-vscode (400k+ installs), Slovene NLI research, LLM pipelines, statistical election audits.">
+<meta name="author" content="Tim Kmecl">
+<link rel="canonical" href="https://kmecl.eu/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="kmecl.eu">
+<meta property="og:url" content="https://kmecl.eu/">
+<meta property="og:title" content="Tim Kmecl — LLMs, ML &amp; Applied Statistics">
+<meta property="og:description" content="I build with language models and test claims with statistics. Applied AI and machine learning: ChatGPT in VS Code a week after ChatGPT came out, Slovene NLI, 26 swapped election results flagged in public.">
+<meta property="og:image" content="https://kmecl.eu/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tim Kmecl — I build with language models and test claims with statistics.">
+<meta property="profile:first_name" content="Tim">
+<meta property="profile:last_name" content="Kmecl">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tim Kmecl — LLMs, ML &amp; Applied Statistics">
+<meta name="twitter:description" content="I build with language models and test claims with statistics.">
+<meta name="twitter:image" content="https://kmecl.eu/og.png">
+<meta name="theme-color" content="#1a3de6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231a3de6'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='44' fill='%23f7f4ec'%3EK%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Person", "name": "Tim Kmecl", "url": "https://kmecl.eu/",
+ "jobTitle": "MSc student, Computer Science & Mathematics",
+ "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Ljubljana"},
+ "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Ljubljana"},
+ "address": {"@type": "PostalAddress", "addressLocality": "Ljubljana", "addressCountry": "SI"},
+ "knowsAbout": ["Large language models", "Machine learning", "Applied AI", "Natural language processing", "Applied statistics", "Election auditing", "Data journalism"],
+ "sameAs": ["https://github.com/timkmecl", "https://huggingface.co/timkmecl", "https://orcid.org/0009-0002-9283-3984", "https://facebook.com/tim.kmecl"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&amp;family=Archivo:wdth,wght@62..125,400..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css">
+<script src="./site.js" defer></script>
 </head>
 <body>
-	<p>Redirecting to Tim Kmecl's Github</p>
+<div class="root" data-ref="rootRef" style="position: relative; width: 100%; font-family: 'Archivo', system-ui, sans-serif; color: #0d0e11; background: #06070a; overflow: clip; font-size: 17px; line-height: 1.55">
+
+<svg aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.05; z-index: 50; mix-blend-mode: overlay"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#g)"></rect></svg>
+<div class="ret" data-ref="retRef" aria-hidden="true"></div>
+<canvas class="sch" data-ref="schRef" aria-hidden="true"></canvas>
+<div data-ref="fallWrap" class="off" aria-hidden="true" style="position: fixed; top: 0; left: 0; right: 0; height: 100vh; max-height: 1400px; z-index: 70; pointer-events: none"><canvas class="pc" data-ref="fallRef"></canvas></div>
+<div data-ref="loader" class="off" role="status" aria-label="Loading kmecl.eu" style="position: fixed; top: 0; left: 0; right: 0; height: 100vh; max-height: 1400px; z-index: 70; background: #06070a; color: #f7f4ec; display: flex; flex-direction: column; transform: translateY(0); transition: transform 0.6s cubic-bezier(0.55, 0, 1, 0.45)">
+  <div class="m" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 40px; font-size: 12.5px; letter-spacing: 0.16em; text-transform: uppercase">
+    <span>kmecl.eu · training the page</span>
+    <button data-click="skipLoader" style="font-family: Archivo, system-ui, sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #f7f4ec; background: transparent; border: 1.5px solid #f7f4ec; padding: 10px 16px; cursor: pointer; min-height: 44px; white-space: nowrap">Skip →</button>
+  </div>
+  <div class="ldbox" style="position: relative; flex: 1; margin: 0 40px 40px">
+    <canvas class="pc" data-ref="lossRef" aria-hidden="true"></canvas>
+  </div>
+</div>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&sessionStorage.getItem('kmecl-trained')!=='1'&&!location.hash&&!/[?&]view=(plain|countable)\b/.test(location.search))document.querySelector('[data-ref="loader"]').classList.remove('off')}catch(e){}</script>
+<div data-ref="inside" style="display: contents">
+<div data-ref="pageRef">
+
+<!-- §0 HERO -->
+<header data-ref="heroRef" class="hero" style="position: relative; background: #1a3de6; color: #f7f4ec; min-height: clamp(600px, 100vh, 1200px); display: flex; flex-direction: column; overflow: hidden; isolation: isolate">
+  <canvas class="cv" data-ref="cvHero" aria-hidden="true"></canvas>
+  <nav class="hnav" style="position: relative; display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: center; max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 28px 40px; font-size: 15px; font-weight: 500">
+    <span style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 22px; letter-spacing: 0; text-transform: none">kmecl.eu</span>
+    <div class="hlinks" style="display: flex; flex-wrap: wrap; gap: 30px">
+      <a class="snap" href="#llm"><i>I</i>LLMs</a>
+      <a class="snap" href="#audits"><i>II</i>Statistics</a>
+      <a class="snap" href="#tools"><i>III</i>Tools</a>
+      <a class="snap" href="#public"><i>IV</i>Public impact</a>
+      <a class="snap" href="#background"><i>V</i>Background</a>
+      <a class="snap" href="#contact"><i>∞</i>Contact</a>
+    </div>
+    <div class="hbtns" style="display: flex; gap: 10px">
+    <button class="hmenu" data-ref="menuBtn" data-click="toggleMenu" aria-expanded="false" style="display: none; font: inherit; letter-spacing: inherit; text-transform: inherit; color: #f7f4ec; background: transparent; border: 1.5px solid #f7f4ec; padding: 10px 16px; cursor: pointer; min-height: 44px">§ Menu</button>
+    <button data-click="toggleOutside" title="Plain view: everything as a simple list, no effects" style="font: inherit; letter-spacing: inherit; text-transform: inherit; color: #0d0e11; background: #cef02c; border: 1.5px solid #cef02c; padding: 10px 16px; cursor: pointer; min-height: 44px">Plain</button>
+    <button data-ref="stillBtn" data-click="toggleStill" class="mbtn" aria-label="Pause motion" title="Pause motion" style="font: inherit; letter-spacing: inherit; text-transform: inherit; color: #f7f4ec; background: transparent; border: 1.5px solid #f7f4ec; padding: 10px 16px; cursor: pointer; min-height: 44px"><svg aria-hidden="true" width="9" height="10" viewBox="0 0 9 10" fill="currentColor"><path class="i-pause" d="M0 0h3v10H0zM6 0h3v10H6z"></path><path class="i-play" d="M0 0l9 5-9 5z"></path></svg><span data-ref="stillTxt">Pause</span></button>
+    </div>
+    <div data-ref="menu" class="hdrop off" style="position: absolute; top: 100%; left: 10px; right: 10px; z-index: 20; background: #06070a; color: #f7f4ec; border: 1.5px solid #f7f4ec; box-shadow: 10px 10px 0 #cef02c; display: flex; flex-direction: column; padding: 8px 0">
+      <a class="snap" data-click="closeMenu" href="#llm" style="text-decoration: none; padding: 14px 20px; display: flex; gap: 16px; align-items: baseline"><span style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 30px; color: #6c49ff; width: 46px; letter-spacing: 0">I</span><span style="font-family: 'Archivo', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.005em; text-transform: none">LLMs &amp; NLP</span></a>
+      <a class="snap" data-click="closeMenu" href="#audits" style="text-decoration: none; padding: 14px 20px; display: flex; gap: 16px; align-items: baseline; border-top: 1px solid rgba(247,244,236,0.15)"><span style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 30px; color: #f25422; width: 46px; letter-spacing: 0">II</span><span style="font-family: 'Archivo', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.005em; text-transform: none">Statistics</span></a>
+      <a class="snap" data-click="closeMenu" href="#tools" style="text-decoration: none; padding: 14px 20px; display: flex; gap: 16px; align-items: baseline; border-top: 1px solid rgba(247,244,236,0.15)"><span style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 30px; color: #cef02c; width: 46px; letter-spacing: 0">III</span><span style="font-family: 'Archivo', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.005em; text-transform: none">Tools &amp; apps</span></a>
+      <a class="snap" data-click="closeMenu" href="#public" style="text-decoration: none; padding: 14px 20px; display: flex; gap: 16px; align-items: baseline; border-top: 1px solid rgba(247,244,236,0.15)"><span style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 30px; color: #f5de8e; width: 46px; letter-spacing: 0">IV</span><span style="font-family: 'Archivo', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.005em; text-transform: none">Public impact</span></a>
+      <a class="snap" data-click="closeMenu" href="#background" style="text-decoration: none; padding: 14px 20px; display: flex; gap: 16px; align-items: baseline; border-top: 1px solid rgba(247,244,236,0.15)"><span style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 30px; color: #f25422; width: 46px; letter-spacing: 0">V</span><span style="font-family: 'Archivo', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.005em; text-transform: none">Background</span></a>
+      <a class="snap" data-click="closeMenu" href="#contact" style="text-decoration: none; padding: 14px 20px; display: flex; gap: 16px; align-items: baseline; border-top: 1px solid rgba(247,244,236,0.15)"><span style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 30px; color: #f7f4ec; width: 46px; letter-spacing: 0">∞</span><span style="font-family: 'Archivo', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.005em; text-transform: none">Contact</span></a>
+    </div>
+  </nav>
+
+  <div class="hin" style="position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 80px 40px 80px">
+    <p class="k hk noplain" style="margin-bottom: 44px; color: #cef02c">§ 0 — MSc Computer Science &amp; Mathematics · Ljubljana</p>
+    <h1 class="chroma snap hname noplain" style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 300; font-style: italic; font-size: clamp(76px, 12.5vw, 196px); line-height: 0.88; letter-spacing: -0.035em">Tim <span class="ln2">Kmecl</span></h1>
+    <div class="hgrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 40px; margin-top: 52px; align-items: end">
+      <div style="display: flex; flex-direction: column; gap: 28px">
+        <p class="htag noplain" style="margin: 0; max-width: 30ch; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.2; font-weight: 500; letter-spacing: -0.007em; text-wrap: pretty">I build with language models and test claims with statistics.</p>
+        <div class="noplain" style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a class="btn" href="https://github.com/timkmecl"><span>GitHub ↗</span></a>
+          <a class="btn" href="mailto:tim.kmecl.tk@gmail.com"><span>Email</span></a>
+          <a class="btn" href="https://orcid.org/0009-0002-9283-3984"><span>ORCID ↗</span></a>
+        </div>
+      </div>
+      <dl class="m" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; font-size: 12.5px; letter-spacing: 0.04em; color: #f7f4ec; border-top: 1.5px solid #f7f4ec; padding-top: 18px">
+        <dt style="color: #cef02c">OPEN TO</dt><dd style="margin: 0">Applied AI / LLM engineering · NLP / ML research · data science</dd>
+        <dt style="color: #cef02c">SHIPPED</dt><dd style="margin: 0">ChatGPT in VS Code a week after launch · 400k+ installs</dd>
+        <dt style="color: #cef02c">AUDITED</dt><dd style="margin: 0">26 swapped referendum results flagged · 25 corrected</dd>
+        <dt style="color: #cef02c">PUBLISHED</dt><dd style="margin: 0">Slovene NLI (<i>Slovenščina 2.0</i>) · <i>Psychopharmacology</i> comment</dd>
+      </dl>
+    </div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; right: 22px; bottom: -26px; width: 52px; height: 52px; background: #f25422; transform: rotate(12deg)"></div>
+</header>
+
+<div style="background: #06070a; color: #f7f4ec; overflow: hidden; padding: 9px 0; font-weight: 700; font-size: 17px; line-height: 1.3; text-transform: uppercase; white-space: nowrap">
+  <div class="mq" data-play style="animation-play-state: running">
+    <span>LLMs &amp; NLP</span><span style="text-transform: none; opacity: 0.45">ℵ₀</span><span style="color: transparent; -webkit-text-stroke: 1px #f7f4ec">Machine learning</span><span>Applied AI</span><span style="color: transparent; -webkit-text-stroke: 1px #f7f4ec">Empirical audits</span><span style="text-transform: none; opacity: 0.45">¬Prov(⌜G⌝)</span><span>Predict, then check</span><span style="text-transform: none; opacity: 0.45">2<sup style="font-size: 0.6em">ℵ₀</sup> ≟ ℵ₁</span><span style="color: transparent; -webkit-text-stroke: 1px #f7f4ec">Open data</span>
+    <span>LLMs &amp; NLP</span><span style="text-transform: none; opacity: 0.45">ℵ₀</span><span style="color: transparent; -webkit-text-stroke: 1px #f7f4ec">Machine learning</span><span>Applied AI</span><span style="color: transparent; -webkit-text-stroke: 1px #f7f4ec">Empirical audits</span><span style="text-transform: none; opacity: 0.45">¬Prov(⌜G⌝)</span><span>Predict, then check</span><span style="text-transform: none; opacity: 0.45">2<sup style="font-size: 0.6em">ℵ₀</sup> ≟ ℵ₁</span><span style="color: transparent; -webkit-text-stroke: 1px #f7f4ec">Open data</span>
+  </div>
+</div>
+
+<div aria-hidden="true" style="background: #cef02c; color: #0d0e11; border-block: 2px solid #0d0e11; overflow: hidden; padding: 6px 0; font-weight: 700; font-size: 26px; line-height: 1; letter-spacing: -0.015em; text-transform: uppercase; white-space: nowrap">
+  <div class="mq rev" data-play style="animation-play-state: running">
+    <span style="color: transparent; -webkit-text-stroke: 1.5px #0d0e11">Test first</span><span style="color: #3f22c9">Ship fast</span><span>Open source</span><span style="color: transparent; -webkit-text-stroke: 1.5px #0d0e11">Measure honestly</span><span style="color: #3f22c9">Slovenia</span><span>Ljubljana</span><span style="color: transparent; -webkit-text-stroke: 1.5px #0d0e11">Test first</span><span style="color: #3f22c9">Ship fast</span><span>Open source</span><span style="color: transparent; -webkit-text-stroke: 1.5px #0d0e11">Measure honestly</span><span style="color: #3f22c9">Slovenia</span><span>Ljubljana</span>
+    <span style="color: transparent; -webkit-text-stroke: 1.5px #0d0e11">Test first</span><span style="color: #3f22c9">Ship fast</span><span>Open source</span><span style="color: transparent; -webkit-text-stroke: 1.5px #0d0e11">Measure honestly</span><span style="color: #3f22c9">Slovenia</span><span>Ljubljana</span><span style="color: transparent; -webkit-text-stroke: 1.5px #0d0e11">Test first</span><span style="color: #3f22c9">Ship fast</span><span>Open source</span><span style="color: transparent; -webkit-text-stroke: 1.5px #0d0e11">Measure honestly</span><span style="color: #3f22c9">Slovenia</span><span>Ljubljana</span>
+  </div>
+</div>
+
+<!-- chapter band I -->
+<div id="llm" class="band" style="position: relative; overflow: hidden; background: #06070a; color: #f7f4ec; border-top: 2px solid #ece9e0">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 34px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 48px; min-height: 230px">
+    <span aria-hidden="true" class="bnum" style="font-family: Newsreader, Georgia, serif; font-style: italic; font-weight: 300; font-size: clamp(130px, 16vw, 250px); line-height: 0.72; letter-spacing: -0.04em; color: #ece9e0; margin-bottom: -48px">I</span>
+    <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px">
+      <p class="k" style="color: #b4b6bb">§ I</p>
+      <h2 style="margin: 0; font-size: clamp(44px, 5.4vw, 84px); line-height: 0.95; letter-spacing: -0.022em; font-weight: 700">LLMs &amp; NLP</h2>
+      <p class="m s" style="margin: 0; font-size: 17px; color: #ece9e0">Tools built on language models, and research on how well they handle Slovene. <span style="white-space: nowrap">2022–2026</span></p>
+    </div>
+  </div>
+</div>
+<!-- §I LLMs & NLP · stone -->
+<section class="lt" style="position: relative; isolation: isolate; overflow: clip; background: #ece9e0; padding: 112px 0 120px">
+  <div aria-hidden="true" class="rh" style="position: sticky; top: 0; height: 0; z-index: 4; pointer-events: none; mix-blend-mode: difference"><span style="position: absolute; left: 14px; top: 38vh; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: 0.24em; text-transform: uppercase; white-space: nowrap; color: #ffffff">§ I — LLMs &amp; NLP</span></div>
+  <canvas class="cv" data-ref="cvMoire" aria-hidden="true"></canvas>
+  <div style="max-width: 1280px; margin: 0 auto; padding: 0 40px; box-sizing: border-box">
+
+    <article style="display: flex; flex-direction: column; gap: 48px; padding: 8px 0 72px; border-bottom: 1px solid #0d0e11">
+      <div data-plain-defer style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px">
+        <div class="plainjoin" style="display: flex; flex-direction: column; gap: 10px">
+          <p class="k" style="color: #1a3de6">Featured · developer tooling · 2022–2023</p>
+          <span data-wide data-big style="font-size: clamp(120px, 15vw, 232px); line-height: 0.82; font-weight: 700; letter-spacing: -0.030em" class="chroma">400k<span style="color: #f25422; font-weight: 300">+</span></span>
+          <span class="m" style="font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase">combined installs across two extensions</span>
+        </div>
+        <dl class="m stats" style="margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: 4px 36px; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; padding-bottom: 8px">
+          <dd style="margin: 0; font: 700 44px/1 'Archivo', sans-serif; letter-spacing: -0.015em; text-transform: none">7 days</dd>
+          <dd style="margin: 0; font: 700 44px/1 'Archivo', sans-serif; letter-spacing: -0.015em; text-transform: none">340+★</dd>
+          <dd style="margin: 0; font: 700 44px/1 'Archivo', sans-serif; letter-spacing: -0.015em; text-transform: none">YC</dd>
+          <dt style="color: #44464c">after ChatGPT launched</dt>
+          <dt style="color: #44464c">GitHub stars</dt>
+          <dt style="color: #44464c">backed startup approached about acquisition</dt>
+        </dl>
+      </div>
+      <div style="overflow-x: auto; overflow-y: hidden; padding: 18px 0 4px 10px; margin: -18px 0 -4px -10px"><div aria-label="Timeline" style="position: relative; display: grid; grid-template-columns: repeat(6, minmax(118px, 1fr)) auto; min-width: 820px; border-top: 1.5px solid #0d0e11" class="m noplain">
+        <div class="plainrow" style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px"><span style="width: 10px; height: 10px; background: #0d0e11; margin-top: -20px; margin-bottom: 6px"></span><b style="letter-spacing: 0.1em">30 NOV 2022</b><span style="color: #44464c">ChatGPT launches</span></div>
+        <div class="plainrow" style="position: relative; padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" style="position: absolute; top: -13px; left: -8px; overflow: visible"><rect x="0" y="0" width="26" height="26" fill="#ece9e0" stroke="#f25422" stroke-width="2"></rect><rect x="4.5" y="4.5" width="17" height="17" fill="none" stroke="#f25422" stroke-width="1.6" transform="rotate(8 13 13)"></rect><rect x="8" y="8" width="10" height="10" fill="none" stroke="#f25422" stroke-width="1.3" transform="rotate(16 13 13)"></rect><rect x="10.6" y="10.6" width="4.8" height="4.8" fill="#f25422" transform="rotate(24 13 13)"></rect></svg><b style="letter-spacing: 0.1em; color: #b83c12">7 DEC 2022</b><span style="color: #44464c">chatgpt-vscode ships, a week after ChatGPT</span></div>
+        <div class="plainrow" style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px"><span style="width: 10px; height: 10px; background: #1a3de6; margin-top: -20px; margin-bottom: 6px"></span><b style="letter-spacing: 0.1em; color: #1a3de6">MAR 2023</b><span style="color: #44464c">Standalone freeCodeCamp tutorial</span></div>
+        <div class="plainrow" style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px"><span style="width: 10px; height: 10px; background: #1a3de6; margin-top: -20px; margin-bottom: 6px"></span><b style="letter-spacing: 0.1em; color: #1a3de6">JUN 2023</b><span style="color: #44464c">Visual Studio Magazine, next to GitHub Copilot</span></div>
+        <div class="plainrow" style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px"><span style="width: 10px; height: 10px; background: #1a3de6; margin-top: -20px; margin-bottom: 6px"></span><b style="letter-spacing: 0.1em; color: #1a3de6">SEP 2023</b><span style="color: #44464c">Baseline at ACM/IEEE ASE ’23</span></div>
+        <div class="plainrow" style="padding: 14px 0 0 0; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px"><span style="width: 10px; height: 10px; background: #3f22c9; margin-top: -20px; margin-bottom: 6px"></span><b style="letter-spacing: 0.1em; color: #3f22c9">FEB 2024</b><span style="color: #44464c">PHUSE paper (Genentech &amp; Roche)</span></div>
+              <div class="noplain" style="position: relative; padding: 14px 0 0 18px; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; text-align: right; align-items: flex-end"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" style="position: absolute; top: -7px; right: -2px"><path d="M0 0 L12 6 L0 12 Z" fill="#0d0e11"></path></svg><b style="letter-spacing: 0.1em; margin-top: 0">400K+</b><span style="color: #44464c">installs to date</span></div>
+</div></div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 48px; align-items: start">
+        <div style="display: flex; flex-direction: column; gap: 18px">
+          <h3 class="snap" style="margin: 0; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.04; letter-spacing: -0.015em">ChatGPT inside the editor, a week after ChatGPT came out</h3>
+          <p style="margin: 0; max-width: 58ch">One of the earliest ChatGPT extensions for VS Code: select code and have ChatGPT explain it, write new code, refactor, find bugs or answer questions, right beside your editor. Together with a GPT-3 coding extension, it reached 400,000+ installs, and a YC-backed startup approached me to acquire it.</p>
+          <p style="margin: 0; max-width: 58ch">Visual Studio Magazine covered it alongside GitHub Copilot, freeCodeCamp gave it a standalone article, and researchers later used it as a baseline at ACM/IEEE ASE ’23 and in pharma R&amp;D work with authors from Genentech &amp; Roche.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px"><a class="btn" href="https://github.com/timkmecl/chatgpt-vscode"><span>chatgpt-vscode ↗</span></a><a class="btn" href="https://github.com/timkmecl/codegpt"><span>codeGPT3 ↗</span></a></div>
+          <p class="m" style="margin: 0; font-size: 12.5px; letter-spacing: 0.02em; color: #55575d"><span>STACK ·</span> TypeScript · VS Code Extension API · OpenAI API</p>
+          <p class="m s ql" style="margin: 0; font-size: 15px; color: #33353b">Covered by <a href="https://visualstudiomagazine.com/articles/2023/06/30/vs-code-copilots.aspx">Visual Studio Magazine</a>, <a href="https://www.freecodecamp.org/news/install-chatgpt-in-vscode/">freeCodeCamp</a>, <a href="https://www.geeksforgeeks.org/installation-guide/how-to-install-chatgpt-in-vscode/">GeeksforGeeks</a>, <a href="https://www.makeuseof.com/best-vs-code-chatgpt-extensions/">MakeUseOf</a>, <a href="https://www.guidingtech.com/best-chatgpt-extensions-for-vs-code/">Guiding Tech</a> · cited in <a href="https://dl.acm.org/doi/abs/10.1109/ASE56229.2023.00076">ASE ’23</a> and a <a href="https://phuse.s3.eu-central-1.amazonaws.com/Archive/2024/Connect/US/Bethesda/PAP_ET08.pdf">PHUSE paper</a>.</p>
+        </div>
+        <div role="img" aria-label="Illustration: a code editor where a selected function is explained by ChatGPT in a side panel" style="background: #0d0e11; color: #ece9e0; border: 1.5px solid #0d0e11; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.7; box-shadow: 12px 12px 0 #1a3de6">
+          <div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid #33353b; font-size: 11px; color: #8a8c92"><i style="width: 9px; height: 9px; background: #f25422"></i><i style="width: 9px; height: 9px; background: #f5de8e"></i><i style="width: 9px; height: 9px; background: #cef02c"></i><span style="margin-left: 10px">effective_n.py</span></div>
+          <div style="padding: 14px 16px 10px; display: flex; flex-direction: column">
+            <span><b style="color: #8a8c92; font-weight: 400">11 </b><span style="color: #a58bff">import</span> numpy <span style="color: #a58bff">as</span> np</span>
+            <span style="background: rgba(26, 61, 230, 0.35)"><b style="color: #8a8c92; font-weight: 400">12 </b><span style="color: #a58bff">def</span> <span style="color: #cef02c">kish_n</span>(w):</span>
+            <span style="background: rgba(26, 61, 230, 0.35)"><b style="color: #8a8c92; font-weight: 400">13 </b>    <span style="color: #a58bff">return</span> w.sum()**2 / (w**2).sum()</span>
+          </div>
+          <div style="margin: 0 12px; padding: 8px 12px; border: 1px solid #1a3de6; color: #f7f4ec">› ChatGPT: Explain selection</div>
+          <div style="padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 11px; letter-spacing: 0.16em; color: #cef02c">CHATGPT</span>
+            <span class="tw" data-play style="color: #f7f4ec; max-width: 50ch; animation-play-state: running">Kish’s effective sample size: n_eff = (Σw)² / Σw².</span>
+            <span class="twf" data-ref="twf" style="color: #ece9e0; animation-name: twf">How many equally weighted observations your weighted sample is worth.</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 48px; padding: 64px 0 0">
+      <div style="display: flex; flex-direction: column; gap: 22px">
+        <p class="k" style="letter-spacing: 0.12em; color: #1a3de6"><i style="font-family: Newsreader, Georgia, serif; font-size: 22px; letter-spacing: 0; text-transform: none">Slovenščina 2.0</i> · 2024 · peer-reviewed · 53 pp.</p>
+        <h3 class="snap" style="margin: 0; font-size: clamp(30px, 3vw, 42px); line-height: 1.05; letter-spacing: -0.015em">Getting Slovene models to explain their answers</h3>
+        <p style="margin: 0; max-width: 56ch">Natural language inference for Slovene, with Marko Robnik-Šikonja, as part of the CJVT UL / UL FRI national NLP programme. We fine-tuned and evaluated Slovene language models, and machine-translated ~56k e-SNLI examples into Slovene (ESNLIsi). Pretraining SloBERTa on it raised SI-NLI accuracy from 73.2% to 75.3%; cross-dataset transfer stayed weak, and its errors differed from humans’.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px"><a class="btn" href="https://doi.org/10.4312/slo2.0.2024.1.1-53"><span>Paper ↗</span></a><a class="btn" href="https://github.com/timkmecl/nli-slovene"><span>Dataset &amp; code ↗</span></a><a class="btn" href="https://huggingface.co/timkmecl/sloberta-esnli"><span>Weights ↗</span></a></div>
+        <p class="m" style="margin: 0; font-size: 12.5px; letter-spacing: 0.02em; color: #55575d"><span>STACK ·</span> Python · PyTorch · Hugging Face Transformers · SloBERTa · DeepL / Google Translate</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px; justify-content: center">
+        <p class="k noplain" style="letter-spacing: 0.12em">The task · does the premise imply the hypothesis?</p>
+        <div class="noplain" style="background: #f7f4ec; border: 1.5px solid #0d0e11; padding: 18px 22px; display: flex; flex-direction: column; gap: 4px">
+          <span class="m" style="font-size: 12.5px; letter-spacing: 0.12em; color: #44464c">PREMISE</span>
+          <span style="font-size: 21px; font-weight: 500; letter-spacing: -0.005em">Moški v rdeči jakni na ulici igra na kitaro.</span>
+          <span style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 17px; color: #44464c">A man in a red jacket is playing the guitar in the street.</span>
+        </div>
+        <div class="noplain" role="tablist" aria-label="Hypotheses" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <button role="tab" class="nlitab" aria-selected="true" data-nli="0" style="font: 500 15px Archivo, system-ui, sans-serif; min-height: 44px; cursor: pointer; border: 1.5px solid #0d0e11; background: #1a3de6; color: #f7f4ec">Entails</button><button role="tab" class="nlitab" aria-selected="false" data-nli="1" style="font: 500 15px Archivo, system-ui, sans-serif; min-height: 44px; cursor: pointer; border: 1.5px solid #0d0e11; background: transparent; color: #0d0e11">Neutral</button><button role="tab" class="nlitab" aria-selected="false" data-nli="2" style="font: 500 15px Archivo, system-ui, sans-serif; min-height: 44px; cursor: pointer; border: 1.5px solid #0d0e11; background: transparent; color: #0d0e11">Contradicts</button>
+        </div>
+        <div class="noplain" role="tabpanel" data-ref="nliPanel" style="background: #f7f4ec; border: 1.5px solid #0d0e11; border-top: 6px solid #1a3de6; padding: 18px 22px; display: flex; flex-direction: column; gap: 4px">
+          <span class="m" style="font-size: 12.5px; letter-spacing: 0.12em; color: #44464c">HYPOTHESIS</span>
+          <span style="font-size: 21px; font-weight: 500; letter-spacing: -0.005em" data-ref="nliH">Moški igra na glasbilo.</span>
+          <span style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 17px; color: #44464c" data-ref="nliHEn">A man is playing an instrument.</span>
+          <div style="display: flex; gap: 12px; align-items: baseline; border-top: 1px dashed #8a8c92; padding-top: 10px; margin-top: 8px"><span class="m" style="font-size: 12.5px; letter-spacing: 0.12em; flex: none">BECAUSE</span><span style="font-size: 15px" data-ref="nliE">Kitara je glasbilo. <i style="font-family: Newsreader, Georgia, serif; font-size: 16px; color: #44464c" data-ref="nliEEn">(A guitar is an instrument.)</i></span></div>
+        </div>
+        <p class="m s noplain" style="margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: #33353b">Models must pick the label and write the “because”.<br>ESNLIsi pretraining: SI-NLI accuracy 73.2% → 75.3%.<br>Adequate explanations: GPT-3.5 81% (when correct) vs. fine-tuned SloT5 28%.</p>
+        <p class="m s noplain" style="margin: 0; font-size: 14px; color: #44464c">Example sentences are illustrative, not from the dataset.</p>
+      </div>
+    </article>
+    <div class="newerw">
+    <p class="k" style="color: #1a3de6">Newer LLM work</p>
+    <div class="newer">
+      <a href="#campaign" style="border-color: #0d0e11"><span class="tag" style="background: #3f22c9; color: #f7f4ec">2025–2026</span><span>LLM extraction pipeline · 500+ campaign cases, each checked by hand</span><span class="go" style="color: #3f22c9">↓ §IV</span></a>
+      <a href="#ai-clipping" style="border-color: #0d0e11"><span class="tag" style="background: #cef02c; color: #0d0e11">2025–2026</span><span>ai-clipping · daily press reports split, summarised and clustered</span><span class="go">↓ §III</span></a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- chapter band II -->
+<div id="audits" class="band" style="position: relative; overflow: hidden; background: #06070a; color: #f7f4ec; margin-top: -48px; clip-path: polygon(0 48px, 100% 0, 100% 100%, 0 100%); scroll-margin-top: -48px">
+  <svg aria-hidden="true" viewBox="0 0 100 48" preserveAspectRatio="none" style="position: absolute; top: 0; left: 0; width: 100%; height: 48px; overflow: visible; pointer-events: none"><path d="M0 48 L100 0" fill="none" stroke="#f25422" stroke-width="5" vector-effect="non-scaling-stroke"></path></svg>
+  <div style="max-width: 1280px; margin: 0 auto; padding: 84px 40px 34px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 48px; min-height: 230px">
+    <span aria-hidden="true" class="bnum" style="font-family: Newsreader, Georgia, serif; font-style: italic; font-weight: 300; font-size: clamp(130px, 16vw, 250px); line-height: 0.72; letter-spacing: -0.04em; color: #f25422; margin-bottom: -48px">II</span>
+    <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px">
+      <p class="k" style="color: #b4b6bb">§ II</p>
+      <h2 style="margin: 0; font-size: clamp(44px, 5.4vw, 84px); line-height: 0.95; letter-spacing: -0.022em; font-weight: 700">Statistics</h2>
+      <p class="m s" style="margin: 0; font-size: 17px; color: #ece9e0">Checking election results and published research.</p>
+    </div>
+  </div>
+</div>
+<!-- §II AUDITS · orange + obsidian -->
+<section style="position: relative; isolation: isolate; overflow: clip; background: #f25422; padding: 88px 0 0;">
+  <div aria-hidden="true" style="position: absolute; inset: 0; clip-path: inset(0); z-index: 0; pointer-events: none"><div class="rh" style="position: sticky; top: 0; height: 0; z-index: 4; pointer-events: none"><span style="position: absolute; left: 14px; top: 38vh; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: 0.24em; text-transform: uppercase; white-space: nowrap; color: #0d0e11">§ II — Statistics</span></div></div>
+  <canvas class="cv" data-ref="cvOpart" aria-hidden="true"></canvas>
+  <div class="lt" style="max-width: 1280px; margin: 0 auto; padding: 0 40px; box-sizing: border-box">
+    <article style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 56px; padding: 64px 0 96px">
+      <div style="background: rgba(242, 84, 34, 0.7); box-shadow: 0 0 0 28px rgba(242, 84, 34, 0.7); display: flex; flex-direction: column; gap: 20px">
+        <p class="k" style="letter-spacing: 0.12em">Oct 2026 · Slovenia’s referendums</p>
+        <h3 class="snap" style="margin: 0; font-size: clamp(44px, 5vw, 76px); line-height: 0.95; letter-spacing: -0.022em">I flagged 26 swapped results. <span style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-style: italic">25 were confirmed.</span></h3>
+        <p style="margin: 0; max-width: 58ch">Four referendums were held on the same day, so three results at a polling station predict the fourth. In 26 cases, Yes and No looked swapped. I published the list before any official changes; the State Election Commission started checks partly because of it and corrected 25.</p>
+        <p style="margin: 0; max-width: 58ch">The predictions come from a robust logit regression (R² = 0.95–0.98 across 12,760 cells). Of 53 outliers, 27 landed near the mirror image of their prediction, against 7–9 expected by chance (p ≈ 10⁻⁷).</p>
+        <p style="margin: 0; max-width: 58ch">The closest race was the RTV licence-fee referendum. In the preliminary count, the votes against led by 546. The model put the real lead at 1,376 (95% interval 1,040–1,630). After the corrections it was 1,354.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px"><a class="btn" href="https://github.com/timkmecl/referendumi-2026-analiza/blob/main/report_short.pdf"><span>Report ↗</span></a><a class="btn" href="https://github.com/timkmecl/referendumi-2026-analiza"><span>Code &amp; data ↗</span></a></div>
+        <p class="m" style="margin: 0; font-size: 12.5px; letter-spacing: 0.02em; color: #0d0e11"><span>STACK ·</span> Python · pandas · SciPy · matplotlib · LaTeX</p>
+        <p class="m s ql" style="margin: 0; font-size: 15px">Covered by <a href="https://www.delo.si/novice/slovenija/po-popravkih-dvk-nova-opozorila-se-17-volisc-z-moznimi-napakami">Delo</a>, <a href="https://siol.net/novice/slovenija/se-vec-napak-dvk-domnevno-glasove-zamenjali-na-se-17-voliscih-704274">Siol.net</a>, <a href="https://www.monitor.si/novica/kako-je-matematicna-analiza-odkrila-pomote-na-voliscih/251972/">Monitor</a>, <a href="https://demokracija.si/prejeli-smo/prejeli-smo-dvk-v-petek-popravila-zamenjave-glasov-na-devetih-voliscih-17-domnevnih-zamenjav-se-caka-na-preverjanje/">Demokracija</a> · <a href="https://sl.wikipedia.org/wiki/Referendumi_11._oktobra_2026">Wikipedia</a></p>
+      </div>
+      <div class="noplain" style="background: rgba(242, 84, 34, 0.7); box-shadow: 0 0 0 28px rgba(242, 84, 34, 0.7); display: flex; flex-direction: column; gap: 16px">
+        <div class="m" style="display: flex; justify-content: space-between; gap: 16px; font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase"><span data-ref="mirStage">13 Oct · preliminary count</span><b data-ref="flagLabel">On the mirror line: 26</b></div>
+        <div class="mplot" style="position: relative; width: 100%; background: #f5a487; border: 1.5px solid #0d0e11">
+          <canvas class="pc" data-ref="cvMirror" data-click="mirrorClick" role="img" aria-label="Scatter of polling stations: predicted YES share against reported YES share. Normal stations sit on the diagonal; a YES/NO swap jumps to the mirror-image line." style="cursor: crosshair"></canvas>
+        </div>
+        <div class="rtv" role="img" aria-label="RTV referendum, lead of the votes against: 546 votes in the preliminary count, 1,354 after corrections. The model predicted 1,376, with a 95% interval of 1,040 to 1,630.">
+          <div class="rtvh"><span>RTV referendum: votes against lead by</span><b data-ref="rtvNum">1,354</b></div>
+          <div class="rtvt"><i class="rtvb"></i><i class="rtvf" data-ref="rtvFill"></i><i class="rtvp"></i></div>
+          <div class="rtvl"><span>546 at first</span><span>model: 1,376</span></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px"><button class="btn" data-click="mirrorFix" style="background: transparent; color: #0d0e11; cursor: pointer"><span>Correct the errors</span></button><button class="btn" data-click="mirrorReset" style="background: transparent; color: #0d0e11; cursor: pointer"><span>Show the errors</span></button></div>
+        <p class="m s" style="margin: 0; font-size: 14px; line-height: 1.6">A swapped station lands on the mirror image of its prediction, far from the diagonal. Press any station to swap its votes. The hollow squares mark where corrected stations started. The stations drawn here are illustrative; the vote totals are real, and all 12,760 cells are in the repo.</p>
+        <div class="m" style="display: flex; justify-content: space-between; font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 8px"><span>The real published list · 26</span><b>25 corrected</b></div>
+        <div data-ref="mirStrip" role="img" aria-label="26 published suspected swaps: 9 corrected independently before contact, 16 corrected after, 1 not corrected" style="display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 4px">
+          <div style="aspect-ratio: 1 / 2; background: #f7f4ec; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #f7f4ec; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #f7f4ec; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #f7f4ec; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #f7f4ec; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #f7f4ec; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #f7f4ec; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #f7f4ec; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #f7f4ec; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: #0d0e11; border: 1.5px solid #0d0e11; box-sizing: border-box"></div><div style="aspect-ratio: 1 / 2; background: transparent; border: 1.5px solid #0d0e11; box-sizing: border-box"></div>
+        </div>
+        <div class="m" style="display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 12.5px"><span>■ 16 after contact</span><span style="display: inline-flex; gap: 6px; align-items: center"><i style="width: 10px; height: 10px; background: #f7f4ec; border: 1.5px solid #0d0e11"></i>9 independently first</span><span>□ 1 not corrected</span><span>0 single swaps missed</span></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Skolem panel: obsidian -->
+  <article style="position: relative; isolation: isolate; overflow: clip; background: #06070a; color: #f7f4ec; padding: 96px 0 112px">
+    <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; top: -100vh; clip-path: inset(100vh 0 0 0); z-index: 4; pointer-events: none"><div class="rh" style="position: sticky; top: 0; height: 0; z-index: 4; pointer-events: none"><span style="position: absolute; left: 14px; top: 38vh; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: 0.24em; text-transform: uppercase; white-space: nowrap; color: #f7f4ec">§ II — Statistics</span></div></div>
+    <canvas class="cv" data-ref="cvVortex" aria-hidden="true"></canvas>
+    <div style="max-width: 1280px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+      <div style="display: flex; flex-direction: column; gap: 18px; max-width: 820px">
+        <p class="k" style="letter-spacing: 0.12em; color: #cef02c"><i style="font-family: Newsreader, Georgia, serif; font-size: 22px; letter-spacing: 0; text-transform: none">Psychopharmacology</i> · Letter to the Editor · sole author · in press</p>
+        <h3 class="snap" style="margin: 0; font-size: clamp(40px, 4.6vw, 68px); line-height: 0.98; letter-spacing: -0.020em">4,496 reports. <span style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-style: italic; color: #cef02c">Effectively 10.8 drugs.</span></h3>
+        <p style="margin: 0; color: #ece9e0; max-width: 62ch">A comment on Suresh et al. (2026), who linked reports of drug experiences to receptor profiles. Every report of a drug shares the same receptor profile, so the model really compares 21 drugs, not 4,496 reports. I proved this algebraically, reproduced the published loadings from the drug means alone (r ≥ 0.998), and showed that the first three components track two drug pairs and report length. I also laid out four checks that would actually test the mappings, all runnable on the existing data.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; border: 1.5px solid #f7f4ec; background: #06070a">
+        <div style="position: relative; height: 380px; border-bottom: 1.5px solid #f7f4ec">
+          <canvas class="pc" data-ref="cvSkolem" role="img" aria-label="Animation: 4,496 report dots fall into 21 drug columns, then redistribute into 10.8 equal bars, the Kish effective number of drugs"></canvas>
+        </div>
+        <div role="group" aria-label="Choose a frame" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr))">
+          <button data-click="sk0" style="font: inherit; text-align: left; cursor: pointer; padding: 28px 32px; border: 0; border-right: 1.5px solid #f7f4ec; background: #06070a; color: #f7f4ec; display: flex; flex-direction: column; gap: 6px"><span class="m" style="font-size: 12.5px; letter-spacing: 0.12em; color: #ece9e0">① REPORTS</span><span data-wide style="font-size: 80px; line-height: 0.9; font-weight: 700; letter-spacing: -0.025em">4,496</span></button>
+          <button data-click="sk1" style="font: inherit; text-align: left; cursor: pointer; padding: 28px 32px; border: 0; border-right: 1.5px solid #f7f4ec; background: #06070a; color: #f7f4ec; display: flex; flex-direction: column; gap: 6px"><span class="m" style="font-size: 12.5px; letter-spacing: 0.12em; color: #ece9e0">② DRUGS</span><span data-wide style="font-size: 80px; line-height: 0.9; font-weight: 700; letter-spacing: -0.025em">21</span></button>
+          <button data-click="sk2" style="font: inherit; text-align: left; cursor: pointer; padding: 28px 32px; border: 0; background: #cef02c; color: #0d0e11; display: flex; flex-direction: column; gap: 6px"><span class="m" style="font-size: 12.5px; letter-spacing: 0.12em">③ EFFECTIVE NUMBER OF DRUGS</span><span data-wide style="font-size: 80px; line-height: 0.9; font-weight: 700; letter-spacing: -0.025em">10.8</span></button>
+        </div>
+      </div>
+      <p class="m s noplain" style="margin: -32px 0 0; font-size: 14px; color: #ece9e0">Scroll, or press a frame. Totals are exact; the per-drug column heights are illustrative.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 40px 64px">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <p class="k noplain" style="color: #cef02c; margin-bottom: 4px">A component that tracks report length</p>
+          <svg viewBox="0 0 440 300" role="img" aria-label="Scatter plot: LC2 drug means against mean sentences per report for 21 drugs, r = 0.96" style="display: block; width: 100%; height: auto; max-width: 520px; overflow: visible"><line x1="48.0" y1="16" x2="48.0" y2="256" stroke="#2a2c31" stroke-width="1"></line><text x="48.0" y="274" fill="#8a8c92" font-size="12.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">0</text><line x1="110.7" y1="16" x2="110.7" y2="256" stroke="#2a2c31" stroke-width="1"></line><text x="110.7" y="274" fill="#8a8c92" font-size="12.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">10</text><line x1="173.3" y1="16" x2="173.3" y2="256" stroke="#2a2c31" stroke-width="1"></line><text x="173.3" y="274" fill="#8a8c92" font-size="12.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">20</text><line x1="236.0" y1="16" x2="236.0" y2="256" stroke="#2a2c31" stroke-width="1"></line><text x="236.0" y="274" fill="#8a8c92" font-size="12.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">30</text><line x1="298.7" y1="16" x2="298.7" y2="256" stroke="#2a2c31" stroke-width="1"></line><text x="298.7" y="274" fill="#8a8c92" font-size="12.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">40</text><line x1="361.3" y1="16" x2="361.3" y2="256" stroke="#2a2c31" stroke-width="1"></line><text x="361.3" y="274" fill="#8a8c92" font-size="12.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">50</text><line x1="424.0" y1="16" x2="424.0" y2="256" stroke="#2a2c31" stroke-width="1"></line><text x="424.0" y="274" fill="#8a8c92" font-size="12.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">60</text><line x1="48" y1="256.0" x2="424" y2="256.0" stroke="#2a2c31" stroke-width="1"></line><text x="40" y="260.0" fill="#8a8c92" font-size="12.5" text-anchor="end" font-family="IBM Plex Mono, monospace">-8</text><line x1="48" y1="176.0" x2="424" y2="176.0" stroke="#2a2c31" stroke-width="1"></line><text x="40" y="180.0" fill="#8a8c92" font-size="12.5" text-anchor="end" font-family="IBM Plex Mono, monospace">-4</text><line x1="48" y1="96.0" x2="424" y2="96.0" stroke="#2a2c31" stroke-width="1"></line><text x="40" y="100.0" fill="#8a8c92" font-size="12.5" text-anchor="end" font-family="IBM Plex Mono, monospace">0</text><line x1="48" y1="16.0" x2="424" y2="16.0" stroke="#2a2c31" stroke-width="1"></line><text x="40" y="20.0" fill="#8a8c92" font-size="12.5" text-anchor="end" font-family="IBM Plex Mono, monospace">4</text><line x1="73.1" y1="272.5" x2="398.9" y2="34.3" stroke="#f25422" stroke-width="1.5" stroke-dasharray="5 4"></line><circle cx="90.9" cy="241.6" r="3.3" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="109.0" cy="238.2" r="3.6" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="194.4" cy="185.4" r="3.9" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="196.2" cy="187.0" r="4.3" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="217.4" cy="183.2" r="3.4" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="219.8" cy="175.4" r="4.7" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="223.6" cy="159.6" r="3.6" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="231.0" cy="164.8" r="3.5" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="239.1" cy="173.4" r="4.4" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="260.0" cy="144.0" r="3.7" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="261.4" cy="146.2" r="5.7" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="268.5" cy="120.4" r="6.1" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="277.8" cy="109.4" r="5.7" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="282.3" cy="108.0" r="5.1" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="282.6" cy="134.4" r="4.5" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="296.5" cy="118.6" r="4.0" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="307.0" cy="64.8" r="7.7" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="348.2" cy="61.4" r="6.3" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="349.0" cy="49.4" r="7.0" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="356.1" cy="98.6" r="7.7" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><circle cx="368.1" cy="48.4" r="7.8" fill="#cef02c" fill-opacity="0.85" stroke="#06070a" stroke-width="1"></circle><text x="98.9" y="245.6" fill="#f7f4ec" font-size="12.5" text-anchor="start" font-family="IBM Plex Mono, monospace">MEM</text><text x="364.1" y="112.6" fill="#f7f4ec" font-size="12.5" text-anchor="start" font-family="IBM Plex Mono, monospace">MDMA</text><text x="342.0" y="64.4" fill="#f7f4ec" font-size="12.5" text-anchor="end" font-family="IBM Plex Mono, monospace">LSD</text><text x="373.1" y="39.4" fill="#f7f4ec" font-size="12.5" text-anchor="start" font-family="IBM Plex Mono, monospace">psilocin</text><text x="299.0" y="60.8" fill="#f7f4ec" font-size="12.5" text-anchor="end" font-family="IBM Plex Mono, monospace">DMT</text><text x="236.0" y="294" fill="#ece9e0" font-size="12.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" letter-spacing="0.06em">SENTENCES PER REPORT</text><text x="12" y="136.0" fill="#ece9e0" font-size="12.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" letter-spacing="0.06em" transform="rotate(-90 12 136.0)">LC2 DRUG MEAN</text><text x="58" y="32" fill="#cef02c" font-size="14" font-weight="700" font-family="Archivo, sans-serif">r = 0.96</text></svg>
+          <p class="m s noplain" style="margin: 0; font-size: 14px; color: #b4b6bb; line-height: 1.6">LC2 drug means vs. sentences per report. Longer reports shift the averaged embeddings: an aggregation artefact, not pharmacology. Each dot is one drug.</p>
+        </div>
+        <div class="vxanchor noplain" style="display: flex; flex-direction: column">
+          <p class="k" style="color: #cef02c; margin-bottom: 14px">What would test the mappings</p>
+          <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1.5px solid #f7f4ec">
+            <li style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #55575d"><span class="m" style="color: #cef02c">✓</span><span><b style="font-weight: 600">Leave-one-drug-out validation</b><span style="color: #ece9e0">, nested, with receptor and component choices inside each fold</span></span></li>
+            <li style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #55575d"><span class="m" style="color: #cef02c">✓</span><span><b style="font-weight: 600">Drug-level permutation and resampling</b><span style="color: #ece9e0">: shuffle affinity profiles among drugs; refit without each drug</span></span></li>
+            <li style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #55575d"><span class="m" style="color: #cef02c">✓</span><span><b style="font-weight: 600">Length-free embeddings</b><span style="color: #ece9e0">: averaged word vectors, common component and page metadata removed</span></span></li>
+            <li style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #55575d"><span class="m" style="color: #cef02c">✓</span><span><b style="font-weight: 600">Independent theme labels</b><span style="color: #ece9e0">, with rater agreement and a no-theme option</span></span></li>
+          </ol>
+          <p class="m s" style="margin: 10px 0 0; font-size: 14px; color: #b4b6bb">All four can be run on the existing data.</p>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px"><a class="btn" href="https://osf.io/preprints/psyarxiv/5gykw_v1/"><span>Preprint ↗</span></a><a class="btn" href="./suresh-comment-summary.png"><span>Summary figure ↗</span></a><a class="btn" href="https://github.com/timkmecl/comment-psychopharm-suresh2026"><span>Reproducible code ↗</span></a></div>
+      <p class="m" style="margin: 0; font-size: 12.5px; letter-spacing: 0.02em; color: #b4b6bb"><span>STACK ·</span> Python · PyMuPDF · Tesseract OCR · NumPy · SciPy</p>
+    </div>
+  </article>
+</section>
+
+<!-- chapter band III -->
+<div id="tools" class="band" style="position: relative; overflow: hidden; background: #06070a; color: #f7f4ec; margin-top: -48px; clip-path: polygon(0 0, 100% 48px, 100% 100%, 0 100%); scroll-margin-top: -48px">
+  <svg aria-hidden="true" viewBox="0 0 100 48" preserveAspectRatio="none" style="position: absolute; top: 0; left: 0; width: 100%; height: 48px; overflow: visible; pointer-events: none"><path d="M0 0 L100 48" fill="none" stroke="#cef02c" stroke-width="5" vector-effect="non-scaling-stroke"></path></svg>
+  <div style="max-width: 1280px; margin: 0 auto; padding: 84px 40px 34px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 48px; min-height: 230px">
+    <span aria-hidden="true" class="bnum" style="font-family: Newsreader, Georgia, serif; font-style: italic; font-weight: 300; font-size: clamp(130px, 16vw, 250px); line-height: 0.72; letter-spacing: -0.04em; color: #cef02c; margin-bottom: -48px">III</span>
+    <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px">
+      <p class="k" style="color: #b4b6bb">§ III</p>
+      <h2 style="margin: 0; font-size: clamp(44px, 5.4vw, 84px); line-height: 0.95; letter-spacing: -0.022em; font-weight: 700">Tools &amp; apps</h2>
+      <p class="m s" style="margin: 0; font-size: 17px; color: #ece9e0">Apps, games and libraries, from 2014 to now.</p>
+    </div>
+  </div>
+</div>
+<!-- §III TOOLS & APPS · chartreuse -->
+<section class="lt" style="position: relative; background: #cef02c; padding: 112px 0 120px; overflow: clip">
+  <div aria-hidden="true" class="rh" style="position: sticky; top: 0; height: 0; z-index: 4; pointer-events: none; mix-blend-mode: difference"><span style="position: absolute; left: 14px; top: 38vh; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: 0.24em; text-transform: uppercase; white-space: nowrap; color: #ffffff">§ III — Tools &amp; apps</span></div>
+  <a class="plate" href="https://github.com/timkmecl/python-image-generation" title="python-image-generation: experimenting with image generation using NumPy" style="position: absolute; right: 4%; top: 56px; width: 240px; height: 270px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; cursor: pointer; z-index: 3">
+    <div style="position: relative; height: 240px; background: #06070a; border: 1.5px solid #0d0e11">
+      <canvas class="pc" data-ref="cvChladni" role="img" aria-label="Chladni plate: sand stays scattered while you scroll and settles into a symmetric pattern when you stop"></canvas>
+    </div>
+    <span class="m noplain" style="font-size: 12.5px; letter-spacing: 0.14em; color: #0d0e11">CHLADNI PLATE · STOP TO SETTLE · NUMPY ART ↗</span>
+  </a>
+  <div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 0 40px; box-sizing: border-box">
+    <h3 class="insth" style="position: relative; z-index: 4; pointer-events: none; color: #cef02c; mix-blend-mode: difference; margin: 0;  font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 0.95; letter-spacing: -0.03em">Instruments, <em>some still running.</em></h3>
+    <div class="tlist" style="position: relative; z-index: 4; margin-top: 64px; display: flex; flex-direction: column; background: #cef02c">
+      <div class="titem" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px 40px; padding: 28px 0; border-top: 1.5px solid #0d0e11; align-items: baseline">
+        <div style="display: flex; flex-direction: column; gap: 4px"><div class="trow" style="display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap"><a href="https://testi.online" style="font-size: 34px; font-weight: 700; letter-spacing: -0.018em; text-decoration: none">testi.online ↗</a><canvas class="mini" data-mini="testi" aria-hidden="true"></canvas></div><span class="m" style="font-size: 12.5px; color: #3f22c9">WEB APP · 2017–NOW</span><span class="m" style="font-size: 12.5px; letter-spacing: 0.02em; color: rgba(13,14,17,0.82)">JavaScript · React</span></div>
+        <p style="margin: 0; grid-column: span 2">Crowdsourced high-school exam archive built in 2017; still ~100 weekly users nine years on.</p>
+      </div>
+      <div class="titem" id="ai-clipping" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px 40px; padding: 28px 0; border-top: 1.5px solid #0d0e11; align-items: baseline">
+        <div style="display: flex; flex-direction: column; gap: 4px"><div class="trow" style="display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap"><a href="https://github.com/timkmecl/ai-clipping" style="font-size: 34px; font-weight: 700; letter-spacing: -0.018em; text-decoration: none">ai-clipping ↗</a><canvas class="mini" data-mini="clip" aria-hidden="true"></canvas></div><span class="m" style="font-size: 12.5px; color: #3f22c9">LLM PIPELINE &amp; WEB APP · 2025–2026</span><span class="m" style="font-size: 12.5px; letter-spacing: 0.02em; color: rgba(13,14,17,0.82)">TypeScript · React 19 · Express · Gemini · Python (pypdf, IMAP)</span></div>
+        <p style="margin: 0; grid-column: span 2">Daily media monitoring, built and used as an internal tool. The press-clipping report arrives by email as one long PDF; the pipeline pulls it over IMAP, splits it into individual articles, and uses Gemini to extract metadata, summarise each piece (general, supporters’ and opponents’ view) and cluster the day’s themes, shown in a React reader.</p>
+      </div>
+      <div class="titem" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px 40px; padding: 28px 0; border-top: 1.5px solid #0d0e11; align-items: baseline">
+        <div style="display: flex; flex-direction: column; gap: 4px"><div class="trow" style="display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap"><a href="https://kmecl.eu/complex-plane/" style="font-size: 34px; font-weight: 700; letter-spacing: -0.018em; text-decoration: none">complex-plane ↗</a><canvas class="mini" data-mini="plane" aria-hidden="true"></canvas></div><span class="m" style="font-size: 12.5px; color: #3f22c9">WEB APP · 2020 · <a href="https://github.com/timkmecl/complex-plane">CODE</a></span><span class="m" style="font-size: 12.5px; letter-spacing: 0.02em; color: rgba(13,14,17,0.82)">JavaScript · React · math.js · Plotly</span></div>
+        <p style="margin: 0; grid-column: span 2">Interactive visualiser for complex functions: type f(z) and watch it bend a grid of lines in the complex plane. The 3D view lifts each line by its original coordinate, so you can see how the plane folds over itself.</p>
+      </div>
+      <div class="titem" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px 40px; padding: 28px 0; border-top: 1.5px solid #0d0e11; align-items: baseline">
+        <div style="display: flex; flex-direction: column; gap: 4px"><div class="trow" style="display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap"><a href="https://github.com/timkmecl/wayback-bulk-downloader" style="font-size: 34px; font-weight: 700; letter-spacing: -0.018em; text-decoration: none">wayback-bulk-downloader&nbsp;↗</a><canvas class="mini" data-mini="wayback" aria-hidden="true"></canvas></div><span class="m" style="font-size: 12.5px; color: #3f22c9">PYTHON CLI &amp; LIBRARY · 2025</span></div>
+        <p style="margin: 0; grid-column: span 2">Multi-threaded bulk archiving from the Internet Archive.</p>
+      </div>
+      <div class="titem" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px 40px; padding: 28px 0; border-top: 1.5px solid #0d0e11; align-items: baseline">
+        <div style="display: flex; flex-direction: column; gap: 4px"><div class="trow" style="display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap"><a href="https://github.com/timkmecl/chatgpt-api-wrapper" style="font-size: 34px; font-weight: 700; letter-spacing: -0.018em; text-decoration: none">chatgpt-api-wrapper&nbsp;↗</a><canvas class="mini" data-mini="wrap" aria-hidden="true"></canvas></div><span class="m" style="font-size: 12.5px; color: #3f22c9">NPM PACKAGE · 2022–2023 · <span style="color: #55575d">ARCHIVED</span></span><span class="m" style="font-size: 12.5px; letter-spacing: 0.02em; color: rgba(13,14,17,0.82)">TypeScript · OpenAI SDK</span></div>
+        <p style="margin: 0; grid-column: span 2">An early Node/TypeScript wrapper for ChatGPT, built before the official API existed.</p>
+      </div>
+      <div class="titem" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px 40px; padding: 28px 0; border-top: 1.5px solid #0d0e11; border-bottom: 1.5px solid #0d0e11; align-items: baseline">
+        <div style="display: flex; flex-direction: column; gap: 4px"><div class="trow" style="display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap"><a href="https://gamingtrend.com/reviews/2jump-2jump-frog2jump-review/" style="font-size: 34px; font-weight: 700; letter-spacing: -0.018em; text-decoration: none">Frog2Jump ↗</a><canvas class="mini" data-mini="frog" aria-hidden="true"></canvas></div><span class="m" style="font-size: 12.5px; color: #3f22c9">ANDROID GAME · 2014</span></div>
+        <div style="grid-column: span 2; display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0">A two-lane frog-jumping arcade game, published on Google Play at age 14. Where it started.</p>
+          <p class="m s ql" style="margin: 0; font-size: 15px">Covered by <a href="https://racunalniske-novice.com/novi-slovenski-flappy-bird/">Računalniške novice</a> · reviewed by <a href="https://gamingtrend.com/reviews/2jump-2jump-frog2jump-review/">GamingTrend</a></p>
+        </div>
+      </div>
+      <!-- groupunit: hidden for now
+      <div class="titem" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px 40px; padding: 28px 0; border-top: 1.5px solid #0d0e11; align-items: baseline">
+        <div style="display: flex; flex-direction: column; gap: 4px"><a href="https://github.com/timkmecl/groupunit" style="font-size: 34px; font-weight: 700; letter-spacing: -0.018em; text-decoration: none">groupunit ↗</a><span class="m" style="font-size: 12.5px; color: #3f22c9">PYTHON LIBRARY · <a href="https://timkmecl.github.io/groupunit/">DOCS</a></span></div>
+        <p style="margin: 0; grid-column: span 2">NumPy/SciPy library for valid inference when individual measurements (e.g. text embeddings) pair with group-level variables: variance-component weighting, effective sample sizes, leave-one-group-out validation.</p>
+      </div>
+      -->
+      <p class="m s ql" style="opacity: 0.65; margin: 0; padding: 20px 0 0; font-size: 15px; line-height: 1.7">Earlier experiments (two browser games — try <a href="https://kmecl.eu/legacy-web/triangle/">Triangle ↗</a> — a Mandelbrot explorer and the first complex-plane visualiser) are kept in <a href="https://kmecl.eu/legacy-web/">legacy-web&nbsp;↗</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- chapter band IV -->
+<div id="public" class="band" style="position: relative; overflow: hidden; background: #06070a; color: #f7f4ec; margin-top: -48px; clip-path: polygon(0.00% 48.0px, 4.17% 40.3px, 8.33% 33.3px, 12.50% 27.0px, 16.67% 21.3px, 20.83% 16.3px, 25.00% 12.0px, 29.17% 8.3px, 33.33% 5.3px, 37.50% 3.0px, 41.67% 1.3px, 45.83% 0.3px, 50.00% 0.0px, 54.17% 0.3px, 58.33% 1.3px, 62.50% 3.0px, 66.67% 5.3px, 70.83% 8.3px, 75.00% 12.0px, 79.17% 16.3px, 83.33% 21.3px, 87.50% 27.0px, 91.67% 33.3px, 95.83% 40.3px, 100.00% 48.0px, 100% 100%, 0 100%); scroll-margin-top: -48px">
+  <svg aria-hidden="true" viewBox="0 0 100 48" preserveAspectRatio="none" style="position: absolute; top: 0; left: 0; width: 100%; height: 48px; overflow: visible; pointer-events: none"><path d="M0 48 Q50 -48 100 48" fill="none" stroke="#f5de8e" stroke-width="5" vector-effect="non-scaling-stroke"></path></svg>
+  <div style="max-width: 1280px; margin: 0 auto; padding: 84px 40px 34px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 48px; min-height: 230px">
+    <span aria-hidden="true" class="bnum" style="font-family: Newsreader, Georgia, serif; font-style: italic; font-weight: 300; font-size: clamp(130px, 16vw, 250px); line-height: 0.72; letter-spacing: -0.04em; color: #f5de8e; margin-bottom: -48px">IV</span>
+    <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px">
+      <p class="k" style="color: #b4b6bb">§ IV</p>
+      <h2 style="margin: 0; font-size: clamp(44px, 5.4vw, 84px); line-height: 0.95; letter-spacing: -0.022em; font-weight: 700">Public impact</h2>
+      <p class="m s" style="margin: 0; font-size: 17px; color: #ece9e0">Analyses that ended up in newspapers, in a public database and at the Supreme Court.</p>
+    </div>
+    <a href="#audits" class="m s" style="display: inline-flex; align-self: flex-end; margin-top: 60px; align-items: center; gap: 14px; text-decoration: none; font-size: 15px; border: 1.5px solid #f25422; padding: 10px 16px; min-height: 44px; box-sizing: border-box"><span style="background: #f25422; color: #0d0e11; padding: 2px 8px; font-weight: 500">2026</span><span>Referendum audit · 26 swapped results flagged, 25 corrected by the State Election Commission</span><span style="color: #f25422">↑ §II</span></a>
+  </div>
+</div>
+<!-- §IV DATA JOURNALISM · marigold / violet split -->
+<section class="pigrid" style="position: relative; overflow: clip; display: grid">
+  <div aria-hidden="true" class="rh" style="grid-column: 1 / -1; position: sticky; top: 0; height: 0; z-index: 4; pointer-events: none; mix-blend-mode: difference"><span style="position: absolute; left: 14px; top: 38vh; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: 0.24em; text-transform: uppercase; white-space: nowrap; color: #ffffff">§ IV — Public impact</span></div>
+  <article class="lt" style="background: #f5de8e; color: #0d0e11; padding: 112px 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+    <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+    <p class="k">2022–2023 · Data journalism · Boni23</p>
+    <span data-wide style="font-size: clamp(80px, 8vw, 124px); line-height: 0.85; font-weight: 700; letter-spacing: -0.028em" class="chroma noplain">+30%</span>
+    <span class="m noplain" style="margin-top: -10px; font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase">provider revenue per meal</span>
+    <h3 class="snap" style="margin: 0; font-size: 30px; letter-spacing: -0.013em; line-height: 1.1">Students paid more per meal after the subsidy went up</h3>
+    <p style="margin: 0; max-width: 46ch">A scraper and public tracker across Slovenia: it compared meal prices before and after the 2023 subsidy change. The subsidy rose, but students’ own share rose too, by €1.08 per meal on average, and providers’ revenue per meal grew fastest of all.</p>
+    <p style="margin: 0; max-width: 46ch">Student groups within Ljubljana’s student organisation asked to use the figures and cited the analysis by name in their public statement calling for structural reform of student meals. It helped shape the wider public debate.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px"><a class="btn" href="https://kmecl.eu/boni23/"><span>Tracker ↗</span></a><a class="btn" href="https://github.com/timkmecl/studentska-prehrana-scraper"><span>Scraper code ↗</span></a></div>
+    <p class="m" style="margin: 0; font-size: 12.5px; letter-spacing: 0.02em; color: #55575d"><span>STACK ·</span> Python · requests · BeautifulSoup · pandas · vanilla JS site</p>
+    <p class="m s ql" style="margin: 0; font-size: 15px">Covered by <a href="https://www.mladina.si/222334/se-vracajo-studentske-menze/">Mladina</a>, <a href="https://www.metropolitan.si/novice/slovenija/katera-restavracija-ob-podrazitvi-studentskih-bonov-najbolj-profitira-na-racun-studentov/">Metropolitan.si</a> · cited in the <a href="https://www.facebook.com/share/p/19AGLA2oxf/">student groups’ statement</a> and by <a href="https://rdecapesa.com/za-menze-proti-zasebnim-interesom-studentskih-funkcionarjev/">Rdeča Pesa</a></p>
+    </div>
+    <div style="flex: none; width: 250px; display: flex; flex-direction: column; align-items: center">
+      <div aria-hidden="true" style="width: 270px; height: 14px; background: #0d0e11; box-shadow: inset 0 -4px 0 #33353b"></div>
+      <div style="overflow: hidden; padding: 0 16px 24px; margin: 0 -16px -24px">
+      <div class="rc" data-ref="rcRef" role="img" aria-label="Receipt: student co-pay up 1.08 euros per meal on average, provider revenue per meal up 30 percent" style="width: 238px; box-sizing: border-box; padding: 18px 16px 26px; background: #fbfaf5; color: #0d0e11; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; line-height: 1.6; box-shadow: 0 10px 18px rgba(13,14,17,0.18)">
+        <div style="text-align: center; font-weight: 500; letter-spacing: 0.1em">BONI23</div>
+        <div style="text-align: center; font-size: 10.5px; color: #44464c">ŠTUDENTSKA PREHRANA · SLOVENIJA</div>
+        <div style="text-align: center; font-size: 10.5px; color: #44464c">2022–2023</div>
+        <div style="border-top: 1.5px dashed #0d0e11; margin: 10px 0"></div>
+        <div style="display: flex; justify-content: space-between"><span>STUDENT CO-PAY</span><span>avg</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: 500; line-height: 1.3"><span>Δ</span><span>+€1.08</span></div>
+        <div style="display: flex; justify-content: space-between; margin-top: 6px"><span>PROVIDER REVENUE</span><span>/meal</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: 500; line-height: 1.3"><span>Δ</span><span>+30%</span></div>
+        <div style="border-top: 1.5px dashed #0d0e11; margin: 10px 0"></div>
+        <div style="display: flex; justify-content: space-between"><span>SOURCE</span><span>SCRAPER</span></div>
+        <div style="display: flex; justify-content: space-between"><span>CODE</span><span>PUBLIC</span></div>
+        <div style="border-top: 3px double #0d0e11; margin: 10px 0 12px"></div>
+        <div aria-hidden="true" style="height: 34px; background: repeating-linear-gradient(90deg, #0d0e11 0 2px, transparent 2px 4px, #0d0e11 4px 5px, transparent 5px 8px, #0d0e11 8px 11px, transparent 11px 12px)"></div>
+        <div style="text-align: center; font-size: 10.5px; margin-top: 8px; letter-spacing: 0.12em">HVALA IN NASVIDENJE</div>
+      </div>
+      </div>
+    </div>
+  </article>
+  <article id="campaign" style="position: relative; isolation: isolate; overflow: clip; background: #3f22c9; color: #f7f4ec; padding: 112px 40px; display: flex; flex-direction: column; gap: 22px"><canvas class="cv" data-ref="cvSpiral" aria-hidden="true"></canvas>
+    
+    <p class="k" style="color: #cef02c">2025–2026 · Campaign audit</p>
+    <span data-wide style="font-size: clamp(80px, 8vw, 124px); line-height: 0.85; font-weight: 700; letter-spacing: -0.028em" class="chroma noplain">500+</span>
+    <h3 class="snap" style="margin: 0; font-size: 30px; letter-spacing: -0.013em; line-height: 1.1">An LLM pipeline that documented the Church’s campaign</h3>
+    <p style="margin: 0; max-width: 50ch">To document unregistered campaign activity in Catholic parishes ahead of the 2025 referendum, I archived and ran 1,000+ pages of parish bulletins and thousands of Facebook posts through an LLM extraction pipeline, then verified every case by hand: 500+ documented cases across 100+ parishes, in a public database.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px"><a class="btn" href="https://kmecl.eu/cerkev-referendum"><span>Database ↗</span></a></div>
+    <p class="m s ql" style="margin: 0; font-size: 15px; color: #ece9e0">My article in <a href="https://www.mladina.si/246496/kako-je-cerkev-ugrabila-referendum/">Mladina</a> · mentioned in <a href="https://www.delo.si/novice/slovenija/katoliski-cerkvi-bi-zaprli-vrata-politike-vlada-zavita-v-molk">Delo</a> · views are my own.</p>
+    <canvas class="parish" data-ref="cvPhyllo" role="img" aria-label="Animation: parish bulletins and Facebook posts pass a scanning line, the passages found light up, and each one becomes a dot in a field of 500 documented cases"></canvas>
+  </article>
+  <article class="lt court" style="position: relative; isolation: isolate; overflow: hidden; background: #ece9e0; background-image: repeating-linear-gradient(transparent 0 31px, rgba(13,14,17,0.07) 31px 32px); color: #0d0e11; padding: 112px 40px; display: flex; flex-direction: column; gap: 22px">
+    <span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 28px; width: 1.5px; background: rgba(242,84,34,0.45)"></span>
+    <div style="display: flex; flex-direction: column; gap: 22px">
+      <p class="k" style="color: #3f22c9">2025–2026 · Supreme Court</p>
+      <span class="m" style="font-size: clamp(54px, 5.4vw, 84px); line-height: 0.9; font-weight: 500; letter-spacing: -0.04em">Uv <span style="white-space: nowrap">1/2025<span style="color: #d9430f">-20</span></span></span>
+      <h3 class="snap" style="margin: 0; font-size: 30px; letter-spacing: -0.013em; line-height: 1.1">From a newspaper chart to the Supreme Court</h3>
+      <p style="margin: 0; max-width: 50ch">After my district-level vote-shift analysis ran in Mladina, the petitioners asked me to write the statistical report for their Supreme Court case, measuring geographic turnout and swing patterns between the 2024 and 2025 referendums. The Court declined to annul the result, while ruling that the unregistered campaign activities documented in the case were unlawful.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 22px">
+      <dl class="m mono" style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; font-size: 12.5px; letter-spacing: 0.04em; border-top: 1.5px solid #0d0e11; padding-top: 16px; max-width: 46ch">
+        <dt style="color: #3f22c9">UNIT</dt><dd style="margin: 0">88 electoral districts, 2024 → 2025</dd>
+        <dt style="color: #3f22c9">MEASURE</dt><dd style="margin: 0">Relative change in FOR and AGAINST votes, set against three signals: districts with documented doctors’ campaigning, each district’s 2024 result, and the surge in signatures after the parish appeal</dd>
+        <dt style="color: #3f22c9">TESTS</dt><dd style="margin: 0">Weighted regression · Monte Carlo permutation and t-tests · quorum counterfactual</dd>
+        <dt style="color: #3f22c9">STACK</dt><dd style="margin: 0">Python · statsmodels · SciPy</dd>
+      </dl>
+      <p class="m s ql" style="margin: 0; font-size: 15px; line-height: 1.8">My article in <a href="https://www.mladina.si/245445/referenduma-ni-odlocila-sprememba-volje-ljudstva/">Mladina</a> · case covered by <a href="https://www.dnevnik.si/novice/slovenija/bo-referendum-o-pomoci-pri-prostovoljnem-koncanju-zivljenja-razveljavljen-2776074/">Dnevnik</a>, <a href="https://www.mladina.si/245845/bo-referendum-razveljavljen/">Mladina</a> · views are my own.</p>
+    </div>
+  </article>
+</section>
+
+<!-- chapter band ∞ -->
+<!-- chapter band V -->
+<div id="background" class="band" style="position: relative; overflow: hidden; background: #06070a; color: #f7f4ec; margin-top: -48px; clip-path: polygon(0 0, 100% 48px, 100% 100%, 0 100%); scroll-margin-top: -48px">
+  <svg aria-hidden="true" viewBox="0 0 100 48" preserveAspectRatio="none" style="position: absolute; top: 0; left: 0; width: 100%; height: 48px; overflow: visible; pointer-events: none"><path d="M0 0 L100 48" fill="none" stroke="#f25422" stroke-width="5" vector-effect="non-scaling-stroke"></path></svg>
+  <div style="max-width: 1280px; margin: 0 auto; padding: 84px 40px 34px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 48px; min-height: 230px">
+    <span aria-hidden="true" class="bnum" style="font-family: Newsreader, Georgia, serif; font-style: italic; font-weight: 300; font-size: clamp(130px, 16vw, 250px); line-height: 0.72; letter-spacing: -0.04em; color: #f25422; margin-bottom: -48px">V</span>
+    <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px">
+      <p class="k" style="color: #b4b6bb">§ V</p>
+      <h2 style="margin: 0; font-size: clamp(44px, 5.4vw, 84px); line-height: 0.95; letter-spacing: -0.022em; font-weight: 700">Background</h2>
+      <p class="m s" style="margin: 0; font-size: 17px; color: #ece9e0">What I work with, what I studied, and competition results.</p>
+    </div>
+  </div>
+</div>
+<!-- §V BACKGROUND -->
+<section style="position: relative; background: #06070a; color: #f7f4ec; padding: 96px 0 140px; overflow: clip">
+  <div aria-hidden="true" class="himap" style="position: absolute; inset: 0; pointer-events: none"><div style="position: sticky; top: 0; height: 100vh; overflow: hidden"><canvas data-ref="wfRef" style="position: absolute; left: 0; top: 0; display: block; width: 100%; will-change: transform"></canvas></div></div>
+  <div aria-hidden="true" class="m" style="position: absolute; top: 12px; right: 14px; font-size: 9px; letter-spacing: 0.14em; color: rgba(206,240,44,0.5); pointer-events: none">HI · 21 CM · 1420.406 MHZ · DOPPLER ± · MY DATA, 2018</div>
+  <div aria-hidden="true" class="rh" style="position: sticky; top: 0; height: 0; z-index: 4; pointer-events: none; mix-blend-mode: difference"><span style="position: absolute; left: 14px; top: 38vh; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: 0.24em; text-transform: uppercase; white-space: nowrap; color: #ffffff">§ V — Background</span></div>
+  <div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 64px">
+    <div style="display: flex; flex-direction: column">
+    <p class="k plainh" style="color: #f25422; margin-bottom: 20px">Technical stack</p>
+    <dl class="m" style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); column-gap: 56px; font-size: 12.5px; line-height: 1.7">
+      <div style="display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 16px; border-top: 1px solid #55575d; padding: 16px 0"><dt style="color: #cef02c; letter-spacing: 0.16em">LLMS &amp; ML</dt><dd style="margin: 0; color: #ece9e0">PyTorch, Hugging Face Transformers, fine-tuning, structured extraction, evals, OpenAI / Gemini / Anthropic APIs</dd></div>
+      <div style="display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 16px; border-top: 1px solid #55575d; padding: 16px 0"><dt style="color: #cef02c; letter-spacing: 0.16em">STATISTICS</dt><dd style="margin: 0; color: #ece9e0">NumPy, SciPy, Pandas, Statsmodels, scikit-learn; robust regression, hypothesis testing, Monte Carlo, anomaly detection</dd></div>
+      <div style="display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 16px; border-top: 1px solid #55575d; padding: 16px 0"><dt style="color: #cef02c; letter-spacing: 0.16em">ENGINEERING</dt><dd style="margin: 0; color: #ece9e0">Python, TypeScript / JavaScript, Node.js, React, Express, scraping &amp; archival pipelines, Git</dd></div>
+      <div style="display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 16px; border-top: 1px solid #55575d; padding: 16px 0"><dt style="color: #cef02c; letter-spacing: 0.16em">LANGUAGES</dt><dd style="margin: 0; color: #ece9e0">Slovene (native), English (fluent)</dd></div>
+    </dl>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px">
+    <div style="display: flex; flex-direction: column; gap: 0">
+      <p class="k plainh" style="color: #f25422; margin-bottom: 20px">Education</p>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1.5px solid #f7f4ec"><span style="font-weight: 500; font-size: 19px">MSc Computer Science &amp; Mathematics</span><span class="m tagl">University of Ljubljana · in progress</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid #55575d"><span style="font-weight: 500; font-size: 19px">BSc Computer Science &amp; Mathematics</span><span class="m ql tagl">University of Ljubljana · 2019–2023 · <a href="https://www.fri.uni-lj.si/sl/novice/novica/izjemni-dosezki-na-posebnem-dnevu-fri-2020">faculty award for study achievement ↗</a></span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid #55575d"><span style="font-weight: 500; font-size: 19px">Full Stack Open <i style="font-family: Newsreader, Georgia, serif; font-weight: 300; color: #f5de8e">web dev course</i></span><span class="m ql tagl">University of Helsinki · 2022–2023 · course &amp; <a href="https://github.com/timkmecl/fullstackopen-exercises">certificate ↗</a></span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 0">
+      <p class="k plainh" style="color: #f25422; margin-bottom: 20px">Honours</p>
+      <div class="hon" style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1.5px solid #f7f4ec"><canvas class="mini" data-mini="roc" aria-hidden="true"></canvas><span style="font-weight: 500; font-size: 19px">RIS 2023 · 1st place <i style="font-family: Newsreader, Georgia, serif; font-weight: 300; color: #f5de8e">(Zlati RIS)</i></span><span class="m tagl">DMFA Slovenija · competition in new analytical methods in medicine · team of three</span><span style="font-size: 15px; color: #ece9e0; line-height: 1.6">Predicting 5-year breast-cancer risk from normal screening mammograms (DORA programme), using current and prior exams, ranked by AUC.</span></div>
+      <div class="hon" style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid #55575d"><canvas class="mini" data-mini="gem" aria-hidden="true"></canvas><span style="font-weight: 500; font-size: 19px">Diamond Maturant</span><span class="m ql tagl">2019 · perfect grade · one of 8 nationally · <a href="https://arhiv.gorenjskiglas.si/article/20190728/C/190729802/najljubsa-mu-je-matematika">interview ↗</a></span><span style="font-size: 15px; color: #ece9e0; line-height: 1.6">The highest possible overall grade (34 of 34 points) on the Matura, Slovenia’s national high-school exit exam.</span></div>
+      <div class="hon" style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid #55575d"><canvas class="mini" data-mini="moon" aria-hidden="true"></canvas><span style="font-weight: 500; font-size: 19px">MEF International Research Projects Contest · 1st place, Physics</span><span class="m ql tagl">Istanbul · 2018 · team of two · also national gold (Znanost mladini) · <a href="https://astronomska-revija-spika.si/spika-maj-2019/">article in <i>Spika</i> ↗</a></span><span style="font-size: 15px; color: #ece9e0; line-height: 1.6"><i>Radioastronomy with Radioamateur Equipment</i>: with home-made, inexpensive radio gear, we measured the distance to the Moon from echo delay and Doppler shift, the rotation of parts of the Galaxy from the hydrogen line, and the sidereal day to within 3 seconds.</span><span class="noplain" style="font-size: 12.5px; line-height: 1.5; color: #b4b6bb">The contour lines behind this section are drawn from our hydrogen data.</span></div>
+      <div class="hon" style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid #55575d"><canvas class="mini" data-mini="logic" aria-hidden="true"></canvas><span style="font-weight: 500; font-size: 19px">Earlier competitions</span><span class="m tagl">2016–2019 · national competitions</span><span class="ql" style="font-size: 15px; color: #ece9e0; line-height: 1.6">1st place in recreational mathematics (2016) and <i>Bober</i> computational thinking (2017) · 3rd place in astronomy (2019), logic (2017) and natural sciences (2016) · 3rd prize in physics (2017) · invited to the <a href="https://www.kamnik.info/tim-kmecl-dijak-gssrm-se-pripravlja-na-mednarodno-naravoslovno-olimpijado/">EUSO preparatory team ↗</a> (2016) and the <a href="https://www.gssrm.si/novice/spet-lep-uspeh-astronomov">St. Petersburg Astronomy Olympiad ↗</a> (2019) · gold in mathematics four years running.</span></div>
+    </div>
+    </div>
+  </div>
+</section>
+<div style="position: relative">
+  <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; clip-path: polygon(0 48px, 100% 0, 100% 100%, 0 100%); mix-blend-mode: screen; opacity: 0.22">
+    <img class="bbimg" src="./buddhabrot.webp" alt="" width="1080" height="1080" loading="lazy" decoding="async" style="position: absolute; top: calc(clamp(520px, 82vw, 1100px) * -0.27); right: -6%; width: clamp(520px, 82vw, 1100px); height: auto; -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%)">
+  </div>
+<div id="contact" class="band" style="position: relative; overflow: hidden; background: #06070a; color: #f7f4ec; margin-top: -48px; clip-path: polygon(0 48px, 100% 0, 100% 100%, 0 100%); scroll-margin-top: -48px">
+  <svg aria-hidden="true" viewBox="0 0 100 48" preserveAspectRatio="none" style="position: absolute; top: 0; left: 0; width: 100%; height: 48px; overflow: visible; pointer-events: none"><path d="M0 48 L100 0" fill="none" stroke="#6c49ff" stroke-width="5" vector-effect="non-scaling-stroke"></path></svg>
+  <div style="max-width: 1280px; margin: 0 auto; padding: 84px 40px 34px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 48px; min-height: 230px">
+    <span aria-hidden="true" class="bnum" style="font-family: Newsreader, Georgia, serif; font-style: italic; font-weight: 300; font-size: clamp(130px, 16vw, 250px); line-height: 0.72; letter-spacing: -0.04em; color: #6c49ff; margin-bottom: -48px">∞</span>
+    <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px">
+      <p class="k" style="color: #b4b6bb">§ ∞</p>
+      <h2 style="margin: 0; font-size: clamp(44px, 5.4vw, 84px); line-height: 0.95; letter-spacing: -0.022em; font-weight: 700">Contact</h2>
+      <p class="m s" style="margin: 0; font-size: 17px; color: #ece9e0">Write to me, or loop back to the start.</p>
+    </div>
+  </div>
+</div>
+<!-- §∞ CONTACT · horizon -->
+<footer style="position: relative; background: #06070a; color: #f7f4ec; padding: 96px 0 300px; overflow: clip">
+  <div aria-hidden="true" class="rh" style="position: sticky; top: 0; height: 0; z-index: 4; pointer-events: none; mix-blend-mode: difference"><span style="position: absolute; left: 14px; top: 38vh; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: 0.24em; text-transform: uppercase; white-space: nowrap; color: #ffffff">§ ∞ — Contact</span></div>
+  <div aria-hidden="true" style="position: absolute; left: 50%; bottom: -1420px; width: 1800px; height: 1600px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, #06070a 93%, #f25422 96%, #f5de8e 98%, #1a3de6 100%)"></div>
+  <div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 64px">
+    <div style="display: flex; flex-direction: column; gap: 36px">
+      <div style="display: flex; flex-direction: column; align-items: flex-start">
+      <img src="./tim.jpg" alt="Tim Kmecl" width="320" height="320" loading="lazy" style="display: block; flex: none; width: clamp(200px, 24vw, 320px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%">
+      <h3 class="cta" style="position: relative; margin: calc(-0.62 * clamp(48px, 7vw, 112px)) 0 0; padding-left: clamp(28px, 4vw, 64px); font-size: clamp(48px, 7vw, 112px); line-height: 0.95; letter-spacing: -0.022em; max-width: 14ch; text-shadow: 0 2px 24px rgba(6,7,10,0.55)">Step outside the model. <span style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-style: italic; white-space: nowrap">Write to me.</span></h3>
+      </div>
+      <div class="plaingap" style="display: flex; flex-wrap: wrap; gap: 12px"><a class="btn" href="mailto:tim.kmecl.tk@gmail.com"><span>tim.kmecl.tk@gmail.com</span></a><a class="btn" href="https://github.com/timkmecl"><span>GitHub ↗</span></a><a class="btn" href="https://huggingface.co/timkmecl"><span>Hugging Face ↗</span></a><a class="btn" href="https://orcid.org/0009-0002-9283-3984"><span>ORCID ↗</span></a><a class="btn" href="https://m.me/tim.kmecl"><span>Messenger ↗</span></a></div>
+    </div>
+    <div class="m" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-top: 40px; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #ece9e0">
+      <span>Tim Kmecl · Ljubljana · <span style="white-space: nowrap">46.05° N 14.51° E</span></span>
+      <span>This page cannot prove its own consistency.</span>
+    </div>
+    <button class="snap" data-click="loopNow" style="align-self: center; display: inline-flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 48px; padding: 14px 22px; min-height: 44px; background: transparent; color: #cef02c; border: 0; cursor: pointer; font-family: Archivo, system-ui, sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none"><span>↺ Loop back to the start</span><span aria-hidden="true" style="font-size: 16px; line-height: 1">↓</span></button>
+  </div>
+</footer>
+</div>
+
+<!-- ↺ THE VOID: collapsed until you're at the end and scroll again; half a screen in, the loop fires -->
+<div data-ref="voidRef" aria-hidden="true" style="height: 0px; overflow: hidden; background: #06070a; position: relative">
+  <div class="m" style="position: absolute; left: 0; right: 0; top: 48px; display: flex; flex-direction: column; align-items: center; gap: 14px; font-size: 12.5px; letter-spacing: 0.24em; color: #8a8c92">
+    <span style="width: 1px; height: 120px; background: linear-gradient(#cef02c, transparent)"></span>
+    <span>BEYOND THE LAST SECTION</span>
+    <span style="color: #cef02c">KEEP GOING ↓</span>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- PLAIN VIEW -->
+<main data-ref="plainView" class="off" style="background: #f7f4ec; color: #0d0e11; min-height: 100vh; font-family: 'IBM Plex Mono', monospace; font-size: 15px; line-height: 1.65">
+  <div style="max-width: 920px; margin: 0 auto; padding: 48px 40px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+    <div class="pbar">
+      <span class="pbrand">kmecl.eu</span>
+      <button data-click="toggleOutside" class="btn" style="background: transparent; color: #0d0e11; cursor: pointer"><span>← Back to fun</span></button>
+    </div>
+    <header class="phead">
+      <img class="pimg" src="./tim.jpg" alt="Tim Kmecl" width="160" height="160">
+      <p class="pname">Tim Kmecl</p>
+      <p class="ptag">I build with language models and test claims with statistics.</p>
+      <div class="pmeta">
+        <span><span class="nw">MSc Computer Science &amp; Mathematics</span> · <span class="nw">University of Ljubljana</span> · <span class="nw">Ljubljana, Slovenia</span></span>
+        <span><a class="nw" href="mailto:tim.kmecl.tk@gmail.com">tim.kmecl.tk@gmail.com</a> · <a class="nw" href="https://github.com/timkmecl">GitHub</a> · <a class="nw" href="https://huggingface.co/timkmecl">Hugging Face</a> · <a class="nw" href="https://orcid.org/0009-0002-9283-3984">ORCID</a> · <a class="nw" href="https://m.me/tim.kmecl">Messenger</a></span>
+      </div>
+    </header>
+    <article style="display: flex; flex-direction: column; gap: 14px; font-family: 'Archivo', system-ui, sans-serif; font-size: 16px; line-height: 1.6" data-ref="plainList"></article>
+    <p class="m s" style="margin: 0; border-top: 1.5px solid #0d0e11; padding-top: 16px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #44464c">Same text as the main page, without the visuals · link here with ?view=plain · also on <a href="https://github.com/timkmecl" style="color: #1a3de6">GitHub ↗</a></p>
+  </div>
+</main>
+</div>
 </body>
 </html>

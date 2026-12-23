@@ -31,3 +31,7 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000. The loader plays on a first visit and again when it was last seen over 7 days ago. Add `?intro` or `#intro` to the address to always see it.
+
+## Versions of site.css and site.js
+
+`index.html` loads both with `?v=` and the first 8 characters of the file's MD5. Change it whenever the file changes, or browsers may mix a new page with old files for up to 10 minutes.

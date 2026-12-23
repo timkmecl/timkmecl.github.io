@@ -9,7 +9,7 @@ class Site {
     try { this.mq = window.matchMedia('(prefers-reduced-motion: reduce)'); rm = this.mq.matches; } catch (e) {}
     // a visitor's own Still choice is remembered between visits (reduced-motion users are always still)
     try { var kept = window.localStorage.getItem('kmecl-still'); if (!rm && kept != null) rm = kept === '1'; } catch (e) {}
-    this.state = { nli: 0, still: rm, outside: false, flags: 26, loading: !rm && !!window.playIntro, // decided in index.html, right after the loader
+    this.state = { nli: 0, still: rm, outside: false, flags: 26, loading: !rm && !!window.playIntro, // decided in index.html, in the head
       loaderUp: false };
     var self = this;
     this.cv = {}; this.dims = {}; this.vis = {};
@@ -159,6 +159,9 @@ class Site {
     setTimeout(this.onTheme, 50); this.tcInt = setInterval(this.onTheme, 1200);
     try { if (/[?&]view=(plain|countable)\b/.test(window.location.search)) { this.ldDone = true; this.setState({ outside: true, loading: false }); setTimeout(function () { self.buildPlain(); self.forceUpdate(); }, 0); } } catch (e) {}
     this.t = 0.4; this.attach();
+    document.documentElement.classList.remove('blue');
+    // for the next reload: was the visitor below the hero? (read in the head of index.html)
+    window.addEventListener('pagehide', function () { try { window.sessionStorage.setItem('kmecl-low', window.scrollY > (window.innerHeight || 800) / 2 ? '1' : '0'); } catch (e) {} });
     this.sync();
     if (this.state.loading && !this.ldDone) this.startLoader();
     this.rcIv = setInterval(function () { self.checkReceipt(); if (self.rcDone) clearInterval(self.rcIv); }, 500);
@@ -290,7 +293,10 @@ class Site {
       var lb = this.singRect.top + this.ldTip[1], lx = this.singRect.left + this.ldTip[0], ly = lb + lineQ * lineQ * (h + 60 - lb), wob = Math.min(9, speed / 400), fi = this.fallIn == null ? 1 : this.fallIn;
       // the loader's line, continued to the top of the screen, then upright
       var topY = -10, bn = this.ldBend;
-      function bx(y) { return bn && fi < 1 ? lx - bn.b * (Math.exp((ly - y) / bn.L) - 1) * (1 - fi) : lx; }
+      // it goes on turning upright just as it did in the loader (same drift, same acceleration), so nothing halts at the handover
+      if (this.state.loading || !this.bendT) { this.bendT = 1e-6; this.bendF = 0; } else if (dt) { this.bendF += (this.ldV + 700 * this.bendT) * dt; this.bendT += dt; }
+      var bk = bn ? bn.b * Math.exp(-this.bendF / bn.L) : 0; if (bn) lx += bn.b - bk;
+      function bx(y) { return bn ? lx - bk * (Math.exp((ly - y) / bn.L) - 1) : lx; }
       var sg = (1 - this.ldSplit) * (1 - fi) / (ly - this.singRect.top || 1);
       function sx(y) { return Math.max(0, 1 - sg * (ly - y)); }
       var fa = Math.min(1, (1 - lineQ) / 0.15);
@@ -348,7 +354,10 @@ class Site {
     // wide screens stretch the slow part until it looks flat, so there the loss sinks further and steepens towards the drop
     var SG = Math.min(1, Math.max(0, (w - 500) / 700));
     function slow(x) { return 4.7 - 1.1 * x - SG * x * x / (XD * XD); }
-    function val(x) { var base = slow(x), s = 1 / (1 + Math.exp(-(x - XD) / SW)); return base - (base - 0.02) * s + (TW[Math.round(x * 600)] * 0.42 + TJ[Math.round(x * 600)] * 0.55) * Math.max(0, 1 - 2 * s); }
+    function val(x) { var base = slow(x), s = 1 / (1 + Math.exp(-(x - XD) / SW)); 
+      // the noise dies away before the drop; on the steep part every wiggle would show as a small ledge
+      var n = Math.min(1, Math.max(0, (XD - 0.03 - x) / 0.09)); n = n * n * (3 - 2 * n);
+      return base - (base - 0.02) * s + (TW[Math.round(x * 600)] * 0.42 + TJ[Math.round(x * 600)] * 0.55) * n; }
     function trn(x) { return 0.05 + 4.6 * Math.exp(-x * 16); }
     function X(x) { return l + x * W; } function Yp(v) { return tp + (1 - v / Y) * H; }
     // free fall: it takes over at the steepest point of the drop, at the same speed, eases to the falling speed and accelerates
@@ -368,7 +377,7 @@ class Site {
     // whatever the falling scene does not carry over (header, readouts, chart) fades out before it takes over
     var hud = 1 - Math.min(1, Math.max(0, (cam / h - 0.62) / 0.26)), hd = this.refs.loader && this.refs.loader.firstElementChild; if (hd) hd.style.opacity = hud < 1 ? hud.toFixed(3) : '';
     // state for the falling scene to start from: speed, the line's bend, how far apart its colours are at the top
-    this.ldSpeed = speed; this.ldBend = tau > 0 ? { L: DL, b: dx * Math.exp((y0 - tipY) / DL) } : null; this.ldSplit = tau > 0 ? Math.min(1, Math.max(0, (cam - y0) / (tipY - y0))) : 0;
+    this.ldSpeed = speed; this.ldV = v0 + g * tau; this.ldBend = tau > 0 ? { L: DL, b: dx * Math.exp((y0 - tipY) / DL) } : null; this.ldSplit = tau > 0 ? Math.min(1, Math.max(0, (cam - y0) / (tipY - y0))) : 0;
     ctx.save(); ctx.translate(0, -cam); ctx.globalAlpha = hud;
     ctx.font = '11px "IBM Plex Mono", monospace'; ctx.fillStyle = 'rgba(236,233,224,0.75)'; ctx.strokeStyle = 'rgba(247,244,236,0.1)'; ctx.lineWidth = 1;
     for (var gi = 0; gi <= 5; gi++) { var gy = Yp(gi); if (gi) { ctx.beginPath(); ctx.moveTo(l, gy); ctx.lineTo(l + W, gy); ctx.stroke(); } ctx.textAlign = 'right'; ctx.fillText(gi.toFixed(1), l - 10, gy + 4); }

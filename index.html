@@ -33,11 +33,26 @@
  "knowsAbout": ["Large language models", "Machine learning", "Applied AI", "Natural language processing", "Applied statistics", "Election auditing", "Data journalism"],
  "sameAs": ["https://github.com/timkmecl", "https://huggingface.co/timkmecl", "https://orcid.org/0009-0002-9283-3984", "https://facebook.com/tim.kmecl"]}
 </script>
+<!-- in the page itself, so the loader cannot flash up when site.css comes late -->
+<style>.off{display:none!important} html.blue body{background:#1a3de6}</style>
+<script>
+// the intro plays on a first visit and again when it was last seen over 7 days ago; ?intro or #intro always plays it.
+// never with reduced motion, a saved Pause, a link to a section or the Plain view. site.js reads window.playIntro
+(function () {
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var q = location.search, ask = /[?&]intro\b/.test(q) || location.hash === '#intro', age = Date.now() - (+get('kmecl-intro-seen') || 0);
+  window.playIntro = !matchMedia('(prefers-reduced-motion: reduce)').matches && get('kmecl-still') !== '1' && !/[?&]view=(plain|countable)\b/.test(q) && (ask || (!location.hash && !(age >= 0 && age < 7 * 864e5)));
+  // no intro and starting at the top: until the page is there, the background is the colour of the hero and not black
+  var nav = (performance.getEntriesByType('navigation')[0] || {}).type, low = false;
+  try { low = (nav === 'reload' || nav === 'back_forward') && sessionStorage.getItem('kmecl-low') === '1'; } catch (e) {}
+  if (!window.playIntro && !low && !location.hash && !/[?&]view=/.test(q)) document.documentElement.classList.add('blue');
+})();
+</script>
 <link rel="preload" href="./fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./site.css">
-<script src="./site.js" defer></script>
+<link rel="stylesheet" href="./site.css?v=46e2e748">
+<script src="./site.js?v=cfadda49" defer></script>
 </head>
 <body>
 <div class="root" data-ref="rootRef" style="position: relative; width: 100%; font-family: 'Archivo', system-ui, sans-serif; color: #0d0e11; background: #06070a; overflow: clip; font-size: 17px; line-height: 1.55">
@@ -55,16 +70,7 @@
     <canvas class="pc" data-ref="lossRef" aria-hidden="true"></canvas>
   </div>
 </div>
-<script>
-// the intro plays on a first visit and again when it was last seen over 7 days ago; ?intro or #intro always plays it.
-// never with reduced motion, a saved Pause, a link to a section or the Plain view. site.js reads window.playIntro
-(function () {
-  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  var q = location.search, ask = /[?&]intro\b/.test(q) || location.hash === '#intro', age = Date.now() - (+get('kmecl-intro-seen') || 0);
-  window.playIntro = !matchMedia('(prefers-reduced-motion: reduce)').matches && get('kmecl-still') !== '1' && !/[?&]view=(plain|countable)\b/.test(q) && (ask || (!location.hash && !(age >= 0 && age < 7 * 864e5)));
-  if (window.playIntro) document.querySelector('[data-ref="loader"]').classList.remove('off');
-})();
-</script>
+<script>if (window.playIntro) document.querySelector('[data-ref="loader"]').classList.remove('off');</script>
 <div data-ref="inside" style="display: contents">
 <div data-ref="pageRef">
 

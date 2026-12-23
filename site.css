@@ -7,22 +7,34 @@ a{color:inherit}a:hover{opacity:.78}
 .lt .btn:hover{background:#0d0e11;color:#f7f4ec;border-color:#0d0e11}
 .ql a{text-underline-offset:3px}
 .mq{display:flex;gap:48px;width:max-content;animation:mq 40s linear infinite}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 24px))}}
 .spin{transform-origin:50% 50%;animation:spin 90s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .mq.rev{animation-name:mqr;animation-duration:48s}
-@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes mqr{from{transform:translateX(calc(-50% - 24px))}to{transform:translateX(0)}}
 .root{--split:0px}
 .chroma{text-shadow:calc(var(--split) * -1) 0 0 rgba(242,84,34,.75),var(--split) 0 0 rgba(206,240,44,.75)}
 .snap:hover{animation:snap .24s steps(2,end) 1}
 @keyframes snap{0%{text-shadow:-3px 0 0 #f25422,3px 0 0 #cef02c}50%{text-shadow:2px 0 0 #6c49ff,-2px 0 0 #f25422}100%{text-shadow:none}}
 @keyframes fin{from{opacity:0}to{opacity:1}}
 .rc{-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 6px) no-repeat,radial-gradient(circle 6px at 6px 100%,transparent 5.5px,#000 6px) bottom/12px 12px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 6px) no-repeat,radial-gradient(circle 6px at 6px 100%,transparent 5.5px,#000 6px) bottom/12px 12px repeat-x}
-.tw{display:block;overflow:hidden;white-space:nowrap;border-right:2px solid #cef02c;width:100%;animation:tw 9s steps(50,end) infinite}
-.twf{display:block;line-height:1.55;animation:twf 9s linear infinite}
-@keyframes twf{0%,46%{opacity:0;transform:translateY(4px)}52%,93%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes tw{0%{width:0}44%{width:100%}100%{width:100%}}
-@media (prefers-reduced-motion: reduce){.tw{animation:none;white-space:normal;border-right:0}.twf{animation:none}}
+.tw{display:block;overflow:hidden;white-space:nowrap;border-right:2px solid #cef02c;width:100%;animation:tw 7s steps(50,end) infinite}
+.twf{display:block;line-height:1.55;animation:twf 7s linear infinite}
+/* the answer's second line appears word by word: --w counts the words shown, each word knows its own number (--i) */
+@property --w{syntax:'<integer>';inherits:true;initial-value:99}
+.twf span{opacity:clamp(0,calc(var(--w,99) - var(--i)),1)}
+@keyframes twf{0%,60.43%{--w:0}69.43%,99.9%{--w:10}93%{opacity:1}100%{--w:10;opacity:0}}
+@keyframes tw{0%{width:0}56.57%{width:100%;border-color:#cef02c;animation-timing-function:linear}60.43%{border-color:transparent}93%{opacity:1;border-color:transparent;animation-timing-function:linear}100%{width:100%;opacity:0;border-color:transparent}}
+/* phones: the first line is too long for one row, so its two halves (29 and 20 characters) are typed on two rows */
+@keyframes twa{0%{width:0;border-color:#cef02c;animation-timing-function:steps(29,end)}33.43%{width:calc(29ch + 2px);border-color:#cef02c}33.44%,100%{width:100%;border-color:transparent}}
+@keyframes twb{0%,33.43%{width:0;border-color:transparent}33.44%{width:0;border-color:#cef02c;animation-timing-function:steps(20,end)}56.57%{width:calc(20ch + 2px);border-color:#cef02c;animation-timing-function:linear}60.43%{width:calc(20ch + 2px);border-color:transparent}60.44%,100%{width:100%;border-color:transparent}}
+@media (max-width:700px){
+.tw{width:auto!important;border-right:0!important;font-size:min(13px,calc((100vw - 116px)/17.6))}
+.tw>span{display:block;box-sizing:border-box;overflow:hidden;white-space:nowrap;border-right:2px solid transparent;animation:twa 7s infinite}
+.tw>span+span{animation-name:twb}
+.tw.stop>span{animation:none}
+}
+@media (prefers-reduced-motion: reduce){.tw>span{animation:none!important}.tw{animation:none;white-space:normal;border-right:0}.twf{animation:none}}
 @media (max-width: 700px){
 .trow>a{font-size:26px!important}
 .bbimg{right:-34%!important}

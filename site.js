@@ -51,7 +51,7 @@ class Site {
     this.sand = S; this.r3 = r3;
     this.MODES = [[1, 4], [2, 3], [3, 5], [1, 3], [2, 5], [3, 4], [1, 5], [4, 5]];
     this.mode = 0; this.calm = 0; this.energy = 0;
-    this.settle(260);
+    this.sandLeft = 260; // steps still to run before the pattern has settled: done a few per frame after the intro (preSettle)
     // ---- Skolem collapse: per-drug report counts (illustrative shape; sum 4,496 and Kish N 10.80 exact) ----
     this.COUNTS = [746, 626, 525, 440, 368, 309, 258, 217, 181, 152, 127, 107, 89, 75, 63, 53, 44, 37, 31, 26, 22];
     var rnd = this.rng(7), D = [], g = 0;
@@ -75,7 +75,7 @@ class Site {
     this.mirrorClick = function (e) { self.onMirrorClick(e); };
     this.mirrorFix = function () { self.mirrorTo(25, true); };
     this.mirrorReset = function () { self.mirrorTo(0, true); };
-    this.LT = 1.6; // seconds of training before the loss drops (intro)
+    this.LT = 2; // seconds of training before the loss drops (intro)
     this.t = 0; this.vel = 0; this.mx = -9999; this.my = -9999; this.rx = 0; this.ry = 0;
     this.tick = this.tick.bind(this);
     // tesseract
@@ -153,22 +153,25 @@ class Site {
     this.nliIv = setInterval(function () { if (!self.nliUser && !self.state.still && !self.state.outside) self.setState({ nli: (self.state.nli + 1) % 3 }); }, 3400);
   }
   startLoader() {
-    var self = this; this.ld0 = performance.now(); this.ldPrev = this.ld0;
+    var self = this, sec = 0; this.ld0 = performance.now(); this.ldPrev = this.ld0;
     var r = this.rng(3); this.streaks = [];
-    for (var i = 0; i < 70; i++) this.streaks.push({ x: r(), y: r(), w: 0.6 + r() * 1.6, c: r() < 0.25 ? 1 : 0 });
+    for (var i = 0; i < 110; i++) this.streaks.push({ x: r(), y: r() * 1.6 - 0.6, w: 0.6 + r() * 1.6, c: r() < 0.25 ? 1 : 0 });
     function step(now) {
       if (!self.state.loading) return;
-      var el = self.lossEl, dt = Math.min(0.05, (now - self.ldPrev) / 1000); self.ldPrev = now;
-      if (el && el.isConnected) self.drawLoss(el, (now - self.ld0) / 1000, dt);
+      var el = self.lossEl, dt = Math.max(0, Math.min(0.05, (now - self.ldPrev) / 1000)); self.ldPrev = now;
+      sec += dt; // a stalled frame pauses the intro instead of skipping part of it
+      if (el && el.isConnected) self.drawLoss(el, sec, dt);
       if (!self.ldDone && (self.ldCam > (el ? el.offsetHeight : 800) * 0.9 || now - self.ld0 > 7000)) self.endLoader();
       self.ldRaf = requestAnimationFrame(step);
     }
+    if (this.pageEl && !this.state.still) this.pageEl.style.willChange = 'transform'; // own layer from the start, ready for the fall
     this.ldRaf = requestAnimationFrame(step);
   }
   endLoader() {
     var self = this; if (this.ldDone) return; this.ldDone = true;
     try { window.sessionStorage.setItem('kmecl-trained', '1'); } catch (e) {}
     if (this.state.still) {
+      if (this.pageEl) this.pageEl.style.willChange = '';
       this.setState({ loaderUp: true });
       this.ldTO = setTimeout(function () { if (self.ldRaf) cancelAnimationFrame(self.ldRaf); self.setState({ loading: false }); }, 640);
       return;
@@ -210,17 +213,20 @@ class Site {
   // ---- Loop fall: the page accelerates up and away, then §0 rises in from below ----
   startFall(entry) {
     if (this.fallOn) return; this.fallOn = true;
-    var self = this, r = this.rng(9), t0 = performance.now(), prev = t0, jumped = !!entry;
+    var self = this, r = this.rng(9), t = 0, prev = performance.now(), jumped = !!entry;
     var T1 = entry ? 0 : 1.2, TH = entry ? 1.35 : 1.6, T2 = 1.3, vh = Math.min(window.innerHeight || 800, 1400), D = vh * 1.25, pg = this.pageEl, vmax = 3 * D / (T1 || 1.2);
-    this.lnIn = null; this.fallStreaks = []; for (var i = 0; i < 70; i++) this.fallStreaks.push({ x: r(), y: r(), w: 0.6 + r() * 1.6, c: r() < 0.25 ? 1 : 0 });
+    this.lnIn = null; this.fallStreaks = []; for (var i = 0; i < 110; i++) this.fallStreaks.push({ x: r(), y: r() * 1.6 - 0.6, w: 0.6 + r() * 1.6, c: r() < 0.25 ? 1 : 0 });
+    // while it waits, the page sits just below the screen, so in-app browsers (Android WebView) paint it before it has to move
+    var yHold = Math.min(D, (window.innerHeight || 800) + 8);
     if (pg) pg.style.willChange = 'transform';
     this.setState({ falling: true });
     function step(now) {
-      var t = (now - t0) / 1000, dt = Math.min(0.05, (now - prev) / 1000), y, sp, txt; prev = now;
+      // time moves at most 50 ms per frame: if the phone freezes while it first paints the blue page, the rise waits instead of being skipped
+      var dt = Math.max(0, Math.min(0.05, (now - prev) / 1000)), y, sp, txt; prev = now; t += dt;
       if (t < T1) { var a = t / T1; y = -D * a * a * a; sp = vmax * a * a; txt = 0; }
       else if (t < T1 + TH) {
         if (!jumped) { jumped = true; self.closeVoid(); window.scrollTo(0, 0); self.lastY = 0; self.vel = 0; }
-        var h = (t - T1) / TH; y = D; sp = vmax * (1 + 0.6 * Math.sin(h * Math.PI));
+        var h = (t - T1) / TH; y = yHold; sp = vmax * (1 + 0.6 * Math.sin(h * Math.PI));
         txt = entry ? 0 : Math.min(1, h / 0.2, (1 - h) / 0.2);
         self.hSpinV = 3.5; // §0 arrives with the tesseract whirling
       } else {
@@ -229,6 +235,17 @@ class Site {
       }
       if (pg) pg.style.transform = 'translateY(' + y.toFixed(1) + 'px)';
       var el = self.fallEl;
+      // entry: begin exactly where the loader stopped (streaks, speed, line) and ease into the fall
+      self.fallIn = null;
+      if (entry && self.singRect && self.ldTip) {
+        if (self.state.loading && el) {
+          var R = self.singRect, fw = el.offsetWidth || 1, fh = el.offsetHeight || 1;
+          var yA = (R.top - 0.2 * R.height) / fh; // the ones already out of sight are spread out to fill the longer cycle, or an empty band would follow
+          self.fallStreaks = self.streaks.map(function (s) { return { x: (R.left + s.x * R.width) / fw, y: s.y >= -0.2 ? (R.top + s.y * R.height) / fh : yA + (s.y + 0.2) / 0.4 * (yA + 0.6), w: s.w, c: s.c }; }); dt = 0;
+        }
+        var e = Math.min(1, Math.max(0, (t - 0.07) / 0.6)); e = e * e * (3 - 2 * e);
+        sp = self.ldSpeed + (sp - self.ldSpeed) * e; self.fallIn = e;
+      }
       if (el && el.isConnected) self.drawFall(el, t, dt, sp, txt, entry ? Math.max(0, Math.min(1, 1 - (t - TH * 0.5) / (TH * 0.5 + T2 * 0.7))) : 0, entry ? Math.max(0, Math.min(1, (t - T1 - TH) / T2)) : -1, y);
       if (t >= T1 + TH + T2) {
         if (pg) { pg.style.transform = ''; pg.style.willChange = ''; }
@@ -242,10 +259,17 @@ class Site {
     var dpr = Math.min(window.devicePixelRatio || 1, 2), w = el.offsetWidth, h = el.offsetHeight;
     if (el.width !== Math.floor(w * dpr)) { el.width = Math.floor(w * dpr); el.height = Math.floor(h * dpr); }
     var ctx = el.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    // the loader's plain background gives way to the page's (which has a faint grain) gradually too
+    if (this.fallIn != null && this.fallIn < 1) { ctx.fillStyle = 'rgba(6,7,10,' + (1 - this.fallIn) + ')'; ctx.fillRect(0, 0, w, h); }
     this.drawStreaks(ctx, w, h, speed, dt, this.fallStreaks);
+    if (this.fallIn != null && this.fallIn < 1 && this.singRect) { // the streaks spread from the loader's frame to the whole screen
+      var B = this.singRect; ctx.fillStyle = 'rgba(6,7,10,' + (1 - this.fallIn) + ')';
+      ctx.fillRect(0, 0, w, B.top); ctx.fillRect(0, B.bottom, w, h - B.bottom); ctx.fillRect(0, B.top, B.left, B.height); ctx.fillRect(B.right, B.top, w - B.right, B.height);
+    }
     // the loss keeps falling: the line from the loader stays, streaking down past the camera
     if (lineQ >= 0 && lineQ < 1 && this.singRect && this.ldTip) {
-      var lb = this.singRect.top + this.ldTip[1], lx = this.singRect.left + this.ldTip[0], ly = lb + lineQ * lineQ * (h + 60 - lb), wob = Math.min(9, speed / 400);
+      var lb = this.singRect.top + this.ldTip[1], lx = this.singRect.left + this.ldTip[0], ly = lb + lineQ * lineQ * (h + 60 - lb), wob = Math.min(9, speed / 400), fi = this.fallIn == null ? 1 : this.fallIn;
+      var topX = lx + (this.singRect.left + this.ldTopX - lx) * (1 - fi), topY = this.singRect.top * (1 - fi) - 10 * fi, spY = topY + (this.singRect.top + this.ldSplitY - topY) * (1 - fi);
       var fa = Math.min(1, (1 - lineQ) / 0.15);
       // once its tip enters the rising blue page, the line thins out and turns from lime to white
       if (this.lnIn == null && pgY != null && ly > pgY) this.lnIn = lineQ;
@@ -254,7 +278,8 @@ class Site {
       wob *= fa * wk;
       ctx.save(); ctx.lineWidth = 2.5 * fa * wk; ctx.globalAlpha = fa;
       [['rgba(242,84,34,' + (0.8 * (1 - cw)) + ')', -wob], ['rgba(26,61,230,' + (0.9 * (1 - cw)) + ')', wob], [col, 0]].forEach(function (cs) {
-        ctx.strokeStyle = cs[0]; ctx.beginPath(); ctx.moveTo(lx + cs[1], -10); ctx.lineTo(lx + cs[1], ly); ctx.stroke();
+        ctx.strokeStyle = cs[0]; ctx.beginPath();
+        var y1 = cs[1] ? spY : topY; ctx.moveTo(topX + (lx - topX) * (y1 - topY) / (ly - topY || 1) + cs[1], y1); ctx.lineTo(lx + cs[1], ly); ctx.stroke();
       });
       ctx.fillStyle = col; ctx.beginPath(); ctx.arc(lx, ly, 4 * fa * Math.max(0.35, wk), 0, 6.283); ctx.fill(); ctx.restore();
     }
@@ -283,7 +308,7 @@ class Site {
     var dpr = Math.min(window.devicePixelRatio || 1, 2), w = el.offsetWidth, h = el.offsetHeight;
     if (el.width !== Math.floor(w * dpr)) { el.width = Math.floor(w * dpr); el.height = Math.floor(h * dpr); }
     var ctx = el.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-    var T = this.LT, XD = 0.78, P0 = T * 0.78 + 0.05, u = Math.min(1, sec / T), l = 64, r = 24, tp = 96, bt = 48, W = w - l - r, H = h - tp - bt, Y = 5;
+    var T = this.LT, XD = 0.78, SW = 0.011, P0 = T * XD, u = Math.min(1, sec / T), l = 64, r = 24, tp = 96, bt = 48, W = w - l - r, H = h - tp - bt, Y = 5;
     if (!this.trnW) {
       var rr = this.rng(21), W = new Float32Array(601), J = new Float32Array(601), wv = 0;
       function gauss() { return (rr() + rr() + rr() + rr() - 2) * 1.2; }
@@ -291,52 +316,67 @@ class Site {
       this.trnW = W; this.trnJ = J;
     }
     var TW = this.trnW, TJ = this.trnJ;
-    function val(x) { var base = 4.7 - 1.1 * x, s = 1 / (1 + Math.exp(-(x - XD) / 0.008)); return base - (base - 0.02) * s + (TW[Math.round(x * 600)] * 0.42 + TJ[Math.round(x * 600)] * 0.55) * (1 - s); }
+    function val(x) { var base = 4.7 - 1.1 * x, s = 1 / (1 + Math.exp(-(x - XD) / SW)); return base - (base - 0.02) * s + (TW[Math.round(x * 600)] * 0.42 + TJ[Math.round(x * 600)] * 0.55) * (1 - s); }
     function trn(x) { return 0.05 + 4.6 * Math.exp(-x * 16); }
     function X(x) { return l + x * W; } function Yp(v) { return tp + (1 - v / Y) * H; }
-    // free fall below zero: the loss keeps going, accelerating
-    var tau = Math.max(0, sec - P0), g = 1650, fall = 0.5 * g * tau * tau + 520 * tau, speed = g * tau + 520;
-    var x0 = Math.min(u, (P0 - 0.02) / T), y0 = Yp(val(x0)), tipX = X(Math.min(1, x0 + tau * 0.05)), tipY = y0 + fall;
-    var cam = Math.max(0, tipY - h * 0.62); this.ldCam = cam; this.ldTip = [tipX, tipY - cam];
-    ctx.save(); ctx.translate(0, -cam);
+    // free fall: it takes over at the steepest point of the drop, at the same speed, eases to the falling speed and accelerates
+    // straight through zero, so the line never stops or jumps
+    var tau = Math.max(0, sec - P0), g = 700, v0 = 280, K = 0.028, x0 = Math.min(u, XD), y0 = Yp(val(x0));
+    var b0 = 4.7 - 1.1 * XD, vD = ((b0 - 0.02) / (4 * SW) + 0.55) / T / Y * H; // speed of the drop at that point, px/s
+    // the streaks build up from the moment the drop begins
+    var sq = Math.min(1, Math.max(0, (sec - P0 + 0.07) / 0.5)), speed = 300 + 1000 * sq * (2 - sq);
+    function ease(q) { return 2 * K - (2 * K + q) * Math.exp(-q / K); }
+    function fx(q) { return X(Math.min(1, x0 + 0.05 * q + (1 / T - 0.05) * ease(q))); }
+    function fy(q) { return y0 + v0 * q + 0.5 * g * q * q + (vD - v0) * ease(q); }
+    var tipX = tau > 0 ? fx(tau) : X(x0), tipY = tau > 0 ? fy(tau) : y0, loss = (1 - (tipY - tp) / H) * Y, under = tau > 0 && loss < 0;
+    // the camera picks the tip up gradually instead of all at once
+    var cs = h * 0.06, cam = cs * Math.log(1 + Math.exp((tipY - h * 0.62) / cs)); this.ldCam = cam; this.ldTip = [tipX, tipY - cam];
+    // whatever the falling scene does not carry over (header, readouts, chart) fades out before it takes over
+    var hud = 1 - Math.min(1, Math.max(0, (cam / h - 0.62) / 0.26)), hd = this.refs.loader && this.refs.loader.firstElementChild; if (hd) hd.style.opacity = hud < 1 ? hud.toFixed(3) : '';
+    // state for the falling scene to start from: speed, where the line leaves the top, where its colour split begins
+    this.ldSpeed = speed; this.ldTopX = tipX; this.ldSplitY = tau > 0 ? fy(tau * 0.3) - cam : this.ldTip[1];
+    if (tau > 0) for (var kt = 60; kt >= 0; kt--) { this.ldTopX = fx(tau * kt / 60); if (fy(tau * kt / 60) < cam) break; }
+    ctx.save(); ctx.translate(0, -cam); ctx.globalAlpha = hud;
     ctx.font = '11px "IBM Plex Mono", monospace'; ctx.fillStyle = 'rgba(236,233,224,0.75)'; ctx.strokeStyle = 'rgba(247,244,236,0.1)'; ctx.lineWidth = 1;
     for (var gi = 0; gi <= 5; gi++) { var gy = Yp(gi); ctx.beginPath(); ctx.moveTo(l, gy); ctx.lineTo(l + W, gy); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText(gi.toFixed(1), l - 10, gy + 4); }
-    if (tau > 0) { ctx.strokeStyle = 'rgba(242,84,34,0.55)'; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.moveTo(l, Yp(0)); ctx.lineTo(l + W, Yp(0)); ctx.stroke(); ctx.setLineDash([]); ctx.textAlign = 'left'; ctx.fillStyle = '#f25422'; ctx.fillText('LOSS = 0  ·  THIS SHOULD BE A FLOOR', l + 8, Yp(0) - 8); }
+    if (tau > 0) { ctx.globalAlpha = hud * Math.min(1, tau / 0.08); ctx.strokeStyle = 'rgba(242,84,34,0.55)'; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.moveTo(l, Yp(0)); ctx.lineTo(l + W, Yp(0)); ctx.stroke(); ctx.setLineDash([]); ctx.textAlign = 'left'; ctx.fillStyle = '#f25422'; ctx.fillText('LOSS = 0  ·  THIS SHOULD BE A FLOOR', l + 8, Yp(0) - 8); ctx.globalAlpha = hud; }
     ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(236,233,224,0.75)'; ctx.fillText('STEPS →', l, tp + H + 30);
     function line(f, upto, col, lw) { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); for (var i = 0; i <= 600 * upto; i++) { var x = i / 600; i ? ctx.lineTo(X(x), Yp(f(x))) : ctx.moveTo(X(x), Yp(f(x))); } return ctx; }
     line(trn, u, 'rgba(247,244,236,0.45)', 1.25).stroke();
+    ctx.globalAlpha = 1;
     line(val, x0, '#cef02c', 2.5);
     if (tau > 0) {
-      var steps = 40; for (var k = 1; k <= steps; k++) { var q = k / steps; ctx.lineTo(X(x0) + (tipX - X(x0)) * q, y0 + (tipY - y0) * q * q); }
+      for (var k = 1; k <= 60; k++) ctx.lineTo(fx(tau * k / 60), fy(tau * k / 60)); // the path the tip has taken
     }
     ctx.stroke();
     if (tau > 0) {
       var sp = Math.min(9, speed / 400);
       ctx.lineWidth = 2.5;
-      [['rgba(242,84,34,0.8)', -sp], ['rgba(26,61,230,0.9)', sp]].forEach(function (cs) {
+      [['rgba(242,84,34,0.8)', -sp], ['rgba(26,61,230,0.9)', sp], ['#cef02c', 0]].forEach(function (cs) {
         ctx.strokeStyle = cs[0]; ctx.beginPath();
-        for (var k = 0; k <= 20; k++) { var q = 0.5 + k / 40, yy = y0 + (tipY - y0) * q * q; k ? ctx.lineTo(X(x0) + (tipX - X(x0)) * q + cs[1], yy) : ctx.moveTo(X(x0) + (tipX - X(x0)) * q + cs[1], yy); }
+        for (var k = 0; k <= 30; k++) { var q = tau * (0.3 + 0.7 * k / 30); ctx.lineTo(fx(q) + cs[1], fy(q)); }
         ctx.stroke();
       });
       ctx.fillStyle = '#cef02c'; ctx.beginPath(); ctx.arc(tipX, tipY, 4, 0, 6.283); ctx.fill();
     }
     ctx.restore();
     // speed streaks: the world rushing up past a falling camera
-    if (tau > 0.05) this.drawStreaks(ctx, w, h, speed, dt, this.streaks);
-    var k2 = Math.min(1, Math.max(0, (sec - T * 0.82) / 0.35));
+    if (sq > 0) this.drawStreaks(ctx, w, h, speed, dt, this.streaks);
+    var k2 = Math.min(1, Math.max(0, (sec - P0 - 0.16) / 0.35));
     if (k2 > 0) {
       ctx.globalAlpha = k2; this.drawSing(ctx, w, h, l, W);
       ctx.globalAlpha = 1;
     }
     // readout (fixed to the screen); stacked on phones
-    var nr = w < 700;
-    var v = tau > 0 ? 0.02 - fall / H * Y : val(u), tr = trn(u), stepN = Math.round(Math.min(1, sec / T) * 100000);
+    var nr = w < 700; ctx.globalAlpha = hud;
+    var v = tau > 0 ? loss : val(u), tr = trn(u), stepN = Math.round(Math.min(1, sec / T) * 100000);
     ctx.textAlign = 'left'; ctx.font = '500 13px "IBM Plex Mono", monospace'; ctx.fillStyle = '#f7f4ec';
     ctx.fillText('STEP ' + String(stepN).replace(/\B(?=(\d{3})+(?!\d))/g, ',').padStart(7, '0'), l, 28);
-    ctx.fillStyle = tau > 0 ? '#f25422' : '#cef02c'; ctx.fillText('VALIDATION LOSS ' + (v < 0 ? '−' : '') + Math.abs(v).toFixed(3), nr ? l : l + 200, nr ? 48 : 28);
-    ctx.fillStyle = 'rgba(247,244,236,0.7)'; if (!nr) ctx.fillText(tau > 0 ? 'd²L/dt² < 0 · ACCELERATING' : 'TRAIN LOSS ' + tr.toFixed(3), l + 460, 28);
+    ctx.fillStyle = under ? '#f25422' : '#cef02c'; ctx.fillText('VALIDATION LOSS ' + (v < 0 ? '−' : '') + Math.abs(v).toFixed(3), nr ? l : l + 200, nr ? 48 : 28);
+    ctx.fillStyle = 'rgba(247,244,236,0.7)'; if (!nr) ctx.fillText(under ? 'd²L/dt² < 0 · ACCELERATING' : 'TRAIN LOSS ' + tr.toFixed(3), l + 460, 28);
     ctx.fillStyle = 'rgba(247,244,236,0.55)'; ctx.font = '11px "IBM Plex Mono", monospace';
-    ctx.fillText(u < 0.74 ? 'memorizing…' : u < 0.8 ? 'something is happening' : tau > 0 ? 'falling through the floor' : '', l, nr ? 68 : 52);
+    ctx.fillText(u < 0.74 ? 'memorizing…' : under ? 'falling through the floor' : 'something is happening', l, nr ? 68 : 52);
+    ctx.globalAlpha = 1;
   }
   attach() {
     var self = this, changed = false;
@@ -509,7 +549,13 @@ class Site {
       if (q[1] < 0) q[1] = -q[1]; if (q[1] > 1) q[1] = 2 - q[1];
     }
   }
+  preSettle(n) {
+    if (!this.sandLeft) return;
+    n = Math.min(n, this.sandLeft); this.settle(n); this.sandLeft -= n;
+    if (!this.sandLeft && !this.state.still && this.dims.chladni) this.d_chladni(); // so the plate is right even if motion is paused before it is seen
+  }
   stepSand() {
+    if (this.sandLeft && !this.state.loading && !this.fallOn) this.preSettle(3);
     var sp = Math.abs(this.vel);
     if (sp > 1.2) { if (this.calm > 25) this.mode = (this.mode + 1) % this.MODES.length; this.calm = 0; }
     else this.calm++;
@@ -518,7 +564,7 @@ class Site {
   }
   d_chladni() {
     var d = this.dims.chladni; if (!d) return;
-    if (!this.raf) this.settle(120);
+    if (this.state.still) { this.preSettle(this.sandLeft); this.settle(120); }
     var ctx = d.ctx, w = d.w, h = d.h, S = this.sand, md = this.MODES[this.mode];
     ctx.fillStyle = '#06070a'; ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = 'rgba(247,244,236,0.85)';
@@ -754,7 +800,7 @@ class Site {
     if (R.stillBtn) R.stillBtn.classList.toggle('paused', !!st.still);
     txt(R.stillTxt, st.still ? 'Play' : 'Pause');
     this.playEls.forEach(function (el) { el.style.animationPlayState = st.still ? 'paused' : 'running'; });
-    if (R.twf) R.twf.style.animationName = st.still ? 'none' : 'twf';
+    if (R.twf) { R.twf.style.animationName = st.still ? 'none' : 'twf'; var tw = R.twf.previousElementSibling; if (tw) { tw.style.animationName = st.still ? 'none' : 'tw'; tw.classList.toggle('stop', !!st.still); } } // both restart together
     // Plain / Fun
     if (R.inside) R.inside.style.display = st.outside ? 'none' : 'contents';
     // the cursor ring belongs to the fun view only
@@ -867,7 +913,8 @@ class Site {
     x.lineWidth = 2; x.beginPath(); x.moveTo(S0 - 3, B + 1); x.lineTo(103, B + 1); x.stroke();
     var px = S0 + pick * SW + (5 - S0 - pick * SW) * go, py = B - 6 * up + 6 * go;
     if (go < 0.45) { spine(pick, px, Math.min(py, B), SW * (1 - go * 1.6), 0); return; } // still edge-on
-    var f = (go - 0.45) / 0.55, W = 37 * f, top = 4, hh = 52, turn = s(0.48, 0.58), R = Math.max(0, s(0.24, 0.47)), R2 = s(0.58, 0.8);
+    var f = (go - 0.45) / 0.55, W = SW * 0.28 + (37 - SW * 0.28) * f, top = 4, hh = 52, h0 = H + (hh - H) * f, y0 = (Math.min(py, B) - H) * (1 - f) + top * f, // the page opens out of the book where it is, and grows on its way
+      turn = s(0.48, 0.58), R = Math.max(0, s(0.24, 0.47)), R2 = s(0.58, 0.8);
     function page(w, read) { // question lines, with the reader's place marked
       x.fillStyle = '#f7f4ec'; x.lineWidth = 1.5; x.strokeStyle = '#0d0e11'; x.beginPath(); x.rect(0, 0, w, hh); x.fill(); x.stroke(); var k = w / 37; if (k < 0.15) return;
       for (var q = 0; q < 5; q++) {
@@ -876,7 +923,7 @@ class Site {
         x.strokeStyle = v >= 1 ? '#3f22c9' : '#0d0e11'; x.lineWidth = q ? 1.4 : 2.4; x.beginPath(); x.moveTo(6 * k, y); x.lineTo((q === 0 ? 20 : q % 2 ? 31 : 26) * k, y); x.stroke();
       }
     }
-    x.save(); x.translate(5, top);
+    x.save(); x.translate(px, y0); x.scale(1, h0 / hh);
     if (turn > 0 && turn < 1) { page(W, 0); page(W * Math.max(0.02, 1 - turn), 1); } else page(W, turn >= 1 ? R2 : R);
     x.restore();
   }
@@ -1145,6 +1192,7 @@ class Site {
   sync() {
     var mir = false;
     if (this.state.still) this.tickWaterfall();
+    if (this.state.still && this.sandLeft && this.dims.chladni) this.d_chladni();
     // paused: the chart shows the end of the story, with hollow squares where the errors were
     if (this.mStill !== this.state.still) {
       this.mStill = this.state.still; if (!this.mirUser) this.mk = this.mkT = this.mStill ? 25 : 0;
@@ -1260,6 +1308,9 @@ class Site {
     var vt = -L[2].top, vb = vt + (window.innerHeight || 800);
     var inB = L[1] >= 0 && L[1] <= h, tx = Math.min(w * 0.88, Math.max(w * 0.18, L[0])), ty = Math.min(h * 0.85, Math.max(h * 0.15, L[1]));
     var Hh = Math.min(h, 1250), vx = inB ? w * 0.72 + (tx - w * 0.72) * 0.35 : w * 0.78, vy = inB ? Hh * 0.3 + (Math.min(ty, Hh * 0.85) - Hh * 0.3) * 0.3 : Hh * 0.3;
+    // the vanishing point drifts to where the cursor (or last touch) pulls it, instead of jumping there
+    var V = this.vxP; if (!V || !this.raf || V[2] !== w) V = this.vxP = [vx, vy, w];
+    vx = V[0] += (vx - V[0]) * 0.06; vy = V[1] += (vy - V[1]) * 0.06;
     var hb = Math.max(w, Hh) * 0.4;
     if (vt < Hh + hb) { ctx.clearRect(0, 0, w, Math.min(h, Hh + hb)); this.tunnel(ctx, t, w, 0, Hh, vx, vy); }
     // phones: the first tunnel ends far above, so a second one sits under the recommendations
@@ -1306,7 +1357,7 @@ class Site {
     x.clearRect(0, 0, W, H); x.lineCap = 'round';
     function left(k) { return S + k * G - q * V; } // left edge of sheet k
     function cum(k) { var c = Math.floor(k / 8), r = k - c * 8, s = c * 23; for (var n = 0; n < r; n++) s += N[n]; return s; }
-    function dot(n) { n = ((n + 210) % 500 + 500) % 500; return [pad + (n % C + 0.5) * cp, dy + (Math.floor(n / C) + 0.5) * cp, n]; }
+    function dot(n) { n = ((n + 210) % 500 + 500) % 500; return [pad + (n % C + 0.5) * cp, dy + (Math.floor(n / C) + 0.5) * cp]; }
     function isPost(k) { return ((k % 3) + 3) % 3 === 1; }
     function lineOf(k, n) { return isPost(k) ? (n * 5 + k) % 6 : (n * 3 + k * 2) % 7; }
     function yOf(k, i) { return isPost(k) ? (i > 2 ? 58 : 0) + 24 + (i % 3) * 9 : 34 + i * 10; } // two short posts share the place of one bulletin
@@ -1338,10 +1389,18 @@ class Site {
       var t0 = (k * G + PW) / V + 0.1 + i * 0.16, p = (q - t0) / 1.05; if (p > 0 && p < 1) fly.push([k, i, p]);
     }
     var kk = Math.floor((q * V - PW) / G); done = cum(kk + 1); // everything on sheets already past the line
-    var open = {}; fly.forEach(function (f) { open[dot(cum(f[0]) + f[1])[2]] = 1; });
-    for (i = 0; i < N[((kk % 8) + 8) % 8]; i++) if ((q - (kk * G + PW) / V - 0.1 - i * 0.16) <= 0) open[dot(cum(kk) + i)[2]] = 1;
-    var lit = ((done + 210) % 500 + 500) % 500;
-    for (i = 0; i < 500; i++) { var on = i < lit && !open[i]; x.fillStyle = on ? '#cef02c' : 'rgba(247,244,236,0.22)'; x.beginPath(); x.arc(pad + (i % C + 0.5) * cp, dy + (Math.floor(i / C) + 0.5) * cp, cp * (on ? 0.33 : 0.2), 0, 6.3); x.fill(); }
+    var open = {}; fly.forEach(function (f) { open[cum(f[0]) + f[1]] = 1; }); // cases found but not landed yet
+    for (i = 0; i < N[((kk % 8) + 8) % 8]; i++) if ((q - (kk * G + PW) / V - 0.1 - i * 0.16) <= 0) open[cum(kk) + i] = 1;
+    // a full field empties in a quick wave, first dot to last, while the next cases start again from the first dot
+    var all = done + 210, C0 = Math.floor(all / 500) * 500, qw = 1e9;
+    if (C0 > 0) { var last = C0 - 211, kl = kk + 1; while (cum(kl) > last) kl--; qw = (kl * G + PW) / V + 0.1 + (last - cum(kl)) * 0.16 + 1.3; }
+    for (i = 0; i < 500; i++) {
+      var a = C0 + i - 210, m = C0 + i < all && !open[a] ? 1 : 0; // lit in this round, or still lit from the last one
+      if (!m && C0 > 0 && !open[a - 500]) { m = 1 - Math.min(1, Math.max(0, (q - qw - i * 0.0022) / 0.4)); m = m * m * (3 - 2 * m); }
+      var ax = pad + (i % C + 0.5) * cp, ay = dy + (Math.floor(i / C) + 0.5) * cp;
+      if (m < 1) { x.fillStyle = 'rgba(247,244,236,0.22)'; x.beginPath(); x.arc(ax, ay, cp * 0.2, 0, 6.3); x.fill(); }
+      if (m > 0) { x.globalAlpha = m; x.fillStyle = '#cef02c'; x.beginPath(); x.arc(ax, ay, cp * (0.2 + 0.13 * m), 0, 6.3); x.fill(); x.globalAlpha = 1; }
+    }
     fly.forEach(function (f) {
       var e = f[2] * f[2] * (3 - 2 * f[2]), D = dot(cum(f[0]) + f[1]), sx = left(f[0]) + 40 * Z, sy = T + (f[0] % 2 ? 7 : 0) + yOf(f[0], lineOf(f[0], f[1])) * Z, px = sx + (D[0] - sx) * e, py = sy + (D[1] - sy) * Math.pow(f[2], 1.7), w = 62 * Z * (1 - e) + cp * 0.66 * e, hh = 8.4 * Z * (1 - e) + cp * 0.66 * e;
       x.fillStyle = '#cef02c'; x.fillRect(px - w / 2, py - hh / 2, w, hh); if (w > 24) { x.strokeStyle = '#0d0e11'; x.lineWidth = 1.4; x.beginPath(); x.moveTo(px - w / 2 + 4, py); x.lineTo(px + w / 2 - 6, py); x.stroke(); }

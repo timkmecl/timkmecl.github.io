@@ -22,6 +22,7 @@ class Site {
     this.rootRef = function (el) { self.root = el; };
     this.retRef = function (el) { self.ret = el; };
     this.toggleMenu = function () { self.setState({ menuOpen: !self.state.menuOpen }); };
+    this.tlNext = function () { var e = self.refs.tls; e.scrollBy({ left: e.clientWidth * 0.75, behavior: self.state.still ? 'auto' : 'smooth' }); };
     this.closeMenu = function () { self.setState({ menuOpen: false }); };
     this.toggleStill = function () { var v = !self.state.still; try { window.localStorage.setItem('kmecl-still', v ? '1' : '0'); } catch (e) {} self.setState({ still: v }); };
     this.toggleOutside = function () { var o = !self.state.outside; if (o) self.buildPlain(); self.setState({ outside: o }); if (!o) self.fitNli(); try { window.scrollTo(0, 0); } catch (e) {} };
@@ -52,8 +53,9 @@ class Site {
     this.MODES = [[1, 4], [2, 3], [3, 5], [1, 3], [2, 5], [3, 4], [1, 5], [4, 5]];
     this.mode = 0; this.calm = 0; this.energy = 0;
     this.sandLeft = 260; // steps still to run before the pattern has settled: done a few per frame after the intro (preSettle)
-    // ---- Skolem collapse: per-drug report counts (illustrative shape; sum 4,496 and Kish N 10.80 exact) ----
-    this.COUNTS = [746, 626, 525, 440, 368, 309, 258, 217, 181, 152, 127, 107, 89, 75, 63, 53, 44, 37, 31, 26, 22];
+    // ---- Skolem collapse: reports per drug, largest first (Suresh et al. 2026, Table 1, n_reports; sum 4,496, Kish N 10.81) ----
+    this.COUNTS = [638, 636, 619, 477, 346, 320, 258, 255, 177, 125, 112, 97, 92, 68, 59, 47, 41, 38, 35, 29, 27];
+    this.DRUGS = ['psilocin', 'MDMA', 'DMT', 'LSD', '2C-E', '5-MeO-DMT', '5-MeO-DiPT', '2C-B', 'DPT', '5-MeO-MiPT', '2C-T-2', 'MDA', 'DOM', 'mescaline', 'DiPT', 'DOB', 'DOET', 'DOI', 'TMA-2', '2C-B-fly', 'MEM'];
     var rnd = this.rng(7), D = [], g = 0;
     this.COUNTS.forEach(function (n, j) { for (var k = 0; k < n; k++) D.push({ j: j, k: k, g: g++, ax: rnd(), ay: rnd() }); });
     this.dots = D; this.sk = 0; this.skT = 0;
@@ -87,6 +89,7 @@ class Site {
     var self = this;
     this.lastY = window.scrollY || 0;
     this.onMove = function (e) {
+      if (self.ptrId !== e.pointerId) { self.ptrId = e.pointerId; self.ptrN = (self.ptrN || 0) + 1; } // a new touch, or the mouse is back: see d_vortex
       self.mx = e.clientX; self.my = e.clientY;
       var bx = self.rcEl && self.rcEl.isConnected ? self.rcEl.closest('article') : null, br = bx ? bx.getBoundingClientRect() : null;
       if (!self.state.still && br && e.clientX >= br.left && e.clientX <= br.right && e.clientY >= br.top && e.clientY <= br.bottom) {
@@ -104,6 +107,7 @@ class Site {
       self.ret.style.background = hot ? 'rgba(255,255,255,.92)' : 'transparent';
     };
     window.addEventListener('pointermove', this.onMove, { passive: true });
+    document.documentElement.addEventListener('mouseleave', function () { self.ptrId = null; });
     document.addEventListener('pointerover', this.onOver, { passive: true });
     this.onMQ = function () { self.setState({ still: self.mq.matches }); };
     if (this.mq && this.mq.addEventListener) this.mq.addEventListener('change', this.onMQ);
@@ -199,6 +203,11 @@ class Site {
       ctx.fillText('(well — it generalized)', l + W, h * 0.42 + 44);
     }
   }
+  softTop(ctx, x, y, w, a) {
+    if (a <= 0) return;
+    var g = ctx.createLinearGradient(0, y, 0, y + 110); g.addColorStop(0, 'rgba(6,7,10,' + a + ')'); g.addColorStop(1, 'rgba(6,7,10,0)');
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, 110);
+  }
   drawStreaks(ctx, w, h, speed, dt, arr) {
     var vis = Math.min(1, (speed - 300) / 1800); if (vis <= 0) return;
     var len = Math.min(h * 0.6, speed * 0.09);
@@ -262,14 +271,11 @@ class Site {
     // the loader's plain background gives way to the page's (which has a faint grain) gradually too
     if (this.fallIn != null && this.fallIn < 1) { ctx.fillStyle = 'rgba(6,7,10,' + (1 - this.fallIn) + ')'; ctx.fillRect(0, 0, w, h); }
     this.drawStreaks(ctx, w, h, speed, dt, this.fallStreaks);
-    if (this.fallIn != null && this.fallIn < 1 && this.singRect) { // the streaks spread from the loader's frame to the whole screen
-      var B = this.singRect; ctx.fillStyle = 'rgba(6,7,10,' + (1 - this.fallIn) + ')';
-      ctx.fillRect(0, 0, w, B.top); ctx.fillRect(0, B.bottom, w, h - B.bottom); ctx.fillRect(0, B.top, B.left, B.height); ctx.fillRect(B.right, B.top, w - B.right, B.height);
-    }
     // the loss keeps falling: the line from the loader stays, streaking down past the camera
     if (lineQ >= 0 && lineQ < 1 && this.singRect && this.ldTip) {
       var lb = this.singRect.top + this.ldTip[1], lx = this.singRect.left + this.ldTip[0], ly = lb + lineQ * lineQ * (h + 60 - lb), wob = Math.min(9, speed / 400), fi = this.fallIn == null ? 1 : this.fallIn;
-      var topX = lx + (this.singRect.left + this.ldTopX - lx) * (1 - fi), topY = this.singRect.top * (1 - fi) - 10 * fi, spY = topY + (this.singRect.top + this.ldSplitY - topY) * (1 - fi);
+      var topY = -10, k = (1 - fi) * (ly - topY) / (ly - this.singRect.top || 1); // the loader's line, continued to the top of the screen, then upright
+      var topX = lx + (this.singRect.left + this.ldTopX - lx) * k, spT = Math.max(0, 1 - (1 - this.ldSplit) * k);
       var fa = Math.min(1, (1 - lineQ) / 0.15);
       // once its tip enters the rising blue page, the line thins out and turns from lime to white
       if (this.lnIn == null && pgY != null && ly > pgY) this.lnIn = lineQ;
@@ -279,9 +285,14 @@ class Site {
       ctx.save(); ctx.lineWidth = 2.5 * fa * wk; ctx.globalAlpha = fa;
       [['rgba(242,84,34,' + (0.8 * (1 - cw)) + ')', -wob], ['rgba(26,61,230,' + (0.9 * (1 - cw)) + ')', wob], [col, 0]].forEach(function (cs) {
         ctx.strokeStyle = cs[0]; ctx.beginPath();
-        var y1 = cs[1] ? spY : topY; ctx.moveTo(topX + (lx - topX) * (y1 - topY) / (ly - topY || 1) + cs[1], y1); ctx.lineTo(lx + cs[1], ly); ctx.stroke();
+        ctx.moveTo(topX + cs[1] * spT, topY); ctx.lineTo(lx + cs[1], ly); ctx.stroke();
       });
       ctx.fillStyle = col; ctx.beginPath(); ctx.arc(lx, ly, 4 * fa * Math.max(0.35, wk), 0, 6.283); ctx.fill(); ctx.restore();
+    }
+    if (this.fallIn != null && this.fallIn < 1 && this.singRect) { // line and streaks spread from the loader's frame to the whole screen, with a soft top edge
+      var B = this.singRect, ca = 1 - this.fallIn, bg = 'rgba(6,7,10,' + ca + ')'; ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, B.top); ctx.fillRect(0, B.bottom, w, h - B.bottom); ctx.fillRect(0, B.top, B.left, B.height); ctx.fillRect(B.right, B.top, w - B.right, B.height);
+      this.softTop(ctx, B.left, B.top, B.width, ca);
     }
     var sr = this.singRect;
     if (sing > 0 && sr) {
@@ -333,8 +344,8 @@ class Site {
     var cs = h * 0.06, cam = cs * Math.log(1 + Math.exp((tipY - h * 0.62) / cs)); this.ldCam = cam; this.ldTip = [tipX, tipY - cam];
     // whatever the falling scene does not carry over (header, readouts, chart) fades out before it takes over
     var hud = 1 - Math.min(1, Math.max(0, (cam / h - 0.62) / 0.26)), hd = this.refs.loader && this.refs.loader.firstElementChild; if (hd) hd.style.opacity = hud < 1 ? hud.toFixed(3) : '';
-    // state for the falling scene to start from: speed, where the line leaves the top, where its colour split begins
-    this.ldSpeed = speed; this.ldTopX = tipX; this.ldSplitY = tau > 0 ? fy(tau * 0.3) - cam : this.ldTip[1];
+    // state for the falling scene to start from: speed, where the line leaves the top, how far apart its colours are there
+    this.ldSpeed = speed; this.ldTopX = tipX; this.ldSplit = tau > 0 ? Math.min(1, Math.max(0, (cam - y0) / (tipY - y0))) : 0;
     if (tau > 0) for (var kt = 60; kt >= 0; kt--) { this.ldTopX = fx(tau * kt / 60); if (fy(tau * kt / 60) < cam) break; }
     ctx.save(); ctx.translate(0, -cam); ctx.globalAlpha = hud;
     ctx.font = '11px "IBM Plex Mono", monospace'; ctx.fillStyle = 'rgba(236,233,224,0.75)'; ctx.strokeStyle = 'rgba(247,244,236,0.1)'; ctx.lineWidth = 1;
@@ -354,7 +365,7 @@ class Site {
       ctx.lineWidth = 2.5;
       [['rgba(242,84,34,0.8)', -sp], ['rgba(26,61,230,0.9)', sp], ['#cef02c', 0]].forEach(function (cs) {
         ctx.strokeStyle = cs[0]; ctx.beginPath();
-        for (var k = 0; k <= 30; k++) { var q = tau * (0.3 + 0.7 * k / 30); ctx.lineTo(fx(q) + cs[1], fy(q)); }
+        for (var k = 0; k <= 40; k++) { var q = tau * k / 40, qy = fy(q); ctx.lineTo(fx(q) + cs[1] * (qy - y0) / (tipY - y0), qy); } // the colours open out of the line gradually
         ctx.stroke();
       });
       ctx.fillStyle = '#cef02c'; ctx.beginPath(); ctx.arc(tipX, tipY, 4, 0, 6.283); ctx.fill();
@@ -362,6 +373,7 @@ class Site {
     ctx.restore();
     // speed streaks: the world rushing up past a falling camera
     if (sq > 0) this.drawStreaks(ctx, w, h, speed, dt, this.streaks);
+    this.softTop(ctx, 0, 0, w, 1 - hud); // the frame's top edge softens as the header fades
     var k2 = Math.min(1, Math.max(0, (sec - P0 - 0.16) / 0.35));
     if (k2 > 0) {
       ctx.globalAlpha = k2; this.drawSing(ctx, w, h, l, W);
@@ -722,9 +734,9 @@ class Site {
     var d = this.dims.skolem; if (!d || !d.c.isConnected) return;
     var r = d.c.getBoundingClientRect(), vh = window.innerHeight || 800;
     if (r.bottom < 0 || r.top > vh) return;
-    var p = Math.min(1, Math.max(0, (vh * 0.5 - r.top) / (vh * 0.42)));
+    var p = (vh * 0.56 - r.top) / vh; // screens scrolled since the chart's top passed 56% of the window, when all of it is in view
     function seg(x, a, b) { return Math.min(1, Math.max(0, (x - a) / (b - a))); }
-    this.skT = seg(p, 0.08, 0.45) + seg(p, 0.6, 0.97);
+    this.skT = seg(p, 0, 0.12) + seg(p, 0.43, 0.54); // the 21 drugs stay for a third of a screen
     if (!this.raf) { this.sk = this.skT; this.d_skolem(); }
   }
   // k = how many of the 26 swaps are corrected (0 to 25); a button press takes over from the scroll
@@ -735,7 +747,9 @@ class Site {
     else if (user && this.mk === k) this.applyMirror();
   }
   stepMirror() {
-    if (this.mk !== this.mkT && (this.mkN = (this.mkN || 0) + 1) % 3 === 0) { this.mk += this.mkT > this.mk ? 1 : -1; this.applyMirror(); }
+    // the first 9 come in slowly, the other 16 quickly
+    var now = performance.now(), T = this.mkT;
+    if (this.mk !== T && now - (this.mkL || 0) >= (T > this.mk ? (this.mk < 9 ? 95 : 35) : 45)) { this.mkL = now; this.mk += T > this.mk ? 1 : -1; this.applyMirror(); }
     var to = 546 + 808 * Math.min(9, this.mk) / 9;
     if (this.rtv !== to) { this.rtv += (to - this.rtv) * 0.1; if (Math.abs(to - this.rtv) < 1) this.rtv = to; this.showRtv(); }
   }
@@ -758,7 +772,7 @@ class Site {
     var r = d.c.getBoundingClientRect(), vh = window.innerHeight || 800; if (r.bottom < -vh || r.top > vh * 2) return;
     var p = (vh * 0.6 - (r.top + r.bottom) / 2) / (vh * 0.26);
     function seg(a, b) { return Math.min(1, Math.max(0, (p - a) / (b - a))); }
-    this.mkT = Math.round(9 * seg(0, 0.35) + 16 * seg(0.6, 1));
+    this.mkT = Math.round(9 * seg(0, 0.65) + 16 * seg(0.78, 1));
   }
   afterMirror() {
     var n = this.pts.filter(function (p) { return p.sw; }).length;
@@ -880,6 +894,18 @@ class Site {
     p.style.boxSizing = 'border-box'; p.style.minHeight = max + 'px';
   }
   // ---- §III: small live drawings beside the tools (104 x 60 units, ink lines, cream paper, violet accent) ----
+  // stripes of the strip of 26 and its key: whole screen pixels (2 black : 1 gap) and a height that fits them exactly,
+  // or they come out uneven on screens with fractional scaling
+  fitZebra() {
+    var R = this.refs, d = window.devicePixelRatio || 1;
+    function fit(els, unit, h) {
+      if (!els.length) return;
+      var u = Math.max(1, Math.round(unit * d)) / d, n = Math.max(1, Math.round((h / u - 2) / 3)), H = (3 * n + 2) * u + 'px'; // black at both ends, the border included
+      els.forEach(function (e) { e.style.setProperty('--u', u + 'px'); e.style.height = H; });
+    }
+    if (R.mirStrip && R.mirStrip.offsetWidth) { var c = Array.prototype.slice.call(R.mirStrip.children); c.forEach(function (e) { e.style.width = '100%'; }); fit(c, 1.5, c[0].getBoundingClientRect().width * 2); }
+    if (R.zebraKey) fit([R.zebraKey], 1, 10);
+  }
   initMinis() {
     var self = this; this.minis = [];
     document.querySelectorAll('canvas.mini').forEach(function (c, i) {
@@ -1186,7 +1212,13 @@ class Site {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (self.state.still) self.drawMinis(); });
     window.addEventListener('resize', function () { if (self.state.still) self.drawMinis(); });
     document.addEventListener('click', function (e) { self.onAnchor(e); });
-    window.addEventListener('resize', function () { self.fitNli(); });
+    window.addEventListener('resize', function () { self.fitNli(); self.fitZebra(); });
+    this.fitZebra();
+    // the timeline shows that it goes on: see .tlw in site.css
+    if (R.tls) {
+      var tl = function () { var e = R.tls, c = e.parentNode.classList; c.toggle('more', e.scrollLeft + e.clientWidth < e.scrollWidth - 8); c.toggle('less', e.scrollLeft > 8); };
+      R.tls.addEventListener('scroll', tl, { passive: true }); window.addEventListener('resize', tl); tl();
+    }
     if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { self.fitNli(); }); document.fonts.addEventListener('loadingdone', function () { self.fitNli(); }); }
   }
   sync() {
@@ -1308,9 +1340,11 @@ class Site {
     var vt = -L[2].top, vb = vt + (window.innerHeight || 800);
     var inB = L[1] >= 0 && L[1] <= h, tx = Math.min(w * 0.88, Math.max(w * 0.18, L[0])), ty = Math.min(h * 0.85, Math.max(h * 0.15, L[1]));
     var Hh = Math.min(h, 1250), vx = inB ? w * 0.72 + (tx - w * 0.72) * 0.35 : w * 0.78, vy = inB ? Hh * 0.3 + (Math.min(ty, Hh * 0.85) - Hh * 0.3) * 0.3 : Hh * 0.3;
-    // the vanishing point drifts to where the cursor (or last touch) pulls it, instead of jumping there
-    var V = this.vxP; if (!V || !this.raf || V[2] !== w) V = this.vxP = [vx, vy, w];
-    vx = V[0] += (vx - V[0]) * 0.06; vy = V[1] += (vy - V[1]) * 0.06;
+    // the vanishing point follows the cursor directly; only when its target jumps (the card's edge passes the cursor, a new touch,
+    // the mouse coming back into the window) does the difference fade out over a moment
+    var V = this.vxP; if (!V || !this.raf || V.w !== w) V = this.vxP = { w: w, x: vx, y: vy, ox: 0, oy: 0, inB: inB, p: this.ptrN };
+    if (V.inB !== inB || V.p !== this.ptrN) { V.ox += V.x - vx; V.oy += V.y - vy; V.inB = inB; V.p = this.ptrN; }
+    V.x = vx; V.y = vy; V.ox *= 0.92; V.oy *= 0.92; vx += V.ox; vy += V.oy;
     var hb = Math.max(w, Hh) * 0.4;
     if (vt < Hh + hb) { ctx.clearRect(0, 0, w, Math.min(h, Hh + hb)); this.tunnel(ctx, t, w, 0, Hh, vx, vy); }
     // phones: the first tunnel ends far above, so a second one sits under the recommendations
@@ -1411,14 +1445,17 @@ class Site {
     var d = this.dims.skolem, w = d.w, h = d.h, pad = 28, top = 56, base = h - 34, Hh = base - top, N = this.dots.length;
     function fit(inner, maxN) { var p = 3.4, r = 1; for (; p > 0.6; p -= 0.05) { r = Math.max(1, Math.floor(inner / p)); if (Math.ceil(maxN / r) * p <= Hh) break; } return { p: p, r: r }; }
     var colW = (w - 2 * pad) / 21, A = fit(colW - 6, this.COUNTS[0]);
-    var bw = (w - 2 * pad) / 10.8, per = N / 10.8, B = fit(bw - 6, Math.ceil(per)), rLast = Math.max(1, Math.ceil(0.8 * B.r));
+    var bw = (w - 2 * pad) / 10.8, per = N / 10.8, B = fit(bw - 6, Math.ceil(per)), rLast = Math.max(1, Math.ceil(0.8 * B.r)), x0 = pad;
+    // wide charts: the 10.8 bars keep the dot size of the 21 columns and stand together in the middle, about two thirds of the height;
+    // the .8 bar is as wide as the others and 80% as tall
+    if (w >= 700) { B = { p: A.p, r: Math.ceil(per * A.p / (Hh * 0.68)) }; rLast = B.r; bw = B.r * B.p + 24; x0 = (w - 10 * bw - B.r * B.p) / 2; }
     this.dots.forEach(function (o) {
       o.x0 = pad + o.ax * (w - 2 * pad); o.y0 = top + o.ay * Hh;
       o.x1 = pad + o.j * colW + 3 + (o.k % A.r) * A.p + A.p / 2; o.y1 = base - Math.floor(o.k / A.r) * A.p - A.p / 2;
       var b = Math.min(10, Math.floor(o.g / per)), l = Math.floor(o.g - b * per), r = b === 10 ? rLast : B.r;
-      o.x2 = pad + b * bw + 3 + (l % r) * B.p + B.p / 2; o.y2 = base - Math.floor(l / r) * B.p - B.p / 2;
+      o.x2 = x0 + b * bw + (w >= 700 ? 0 : 3) + (l % r) * B.p + B.p / 2; o.y2 = base - Math.floor(l / r) * B.p - B.p / 2;
     });
-    this.skL = { pad: pad, top: top, base: base, colW: colW, bw: bw, s1: Math.max(1, A.p * 0.72), s2: Math.max(1, B.p * 0.72) };
+    this.skL = { x0: x0, bc: w >= 700 ? B.r * B.p / 2 : 0, pad: pad, top: top, base: base, colW: colW, bw: bw, s1: Math.max(1, A.p * 0.72), s2: Math.max(1, B.p * 0.72) };
   }
   d_skolem() {
     var d = this.dims.skolem; if (!d || !this.skL) return;
@@ -1442,8 +1479,18 @@ class Site {
     labs.forEach(function (l) { var a = Math.max(0, 1 - Math.abs(s - l[1]) * 1.6); if (a > 0) { ctx.fillStyle = 'rgba(247,244,236,' + a + ')'; ctx.fillText(l[0], L.pad, 32); } });
     var ta = Math.max(0, 1 - Math.abs(s - 1) * 2), tb = lime;
     ctx.textAlign = 'center';
-    if (ta > 0) { ctx.fillStyle = 'rgba(247,244,236,' + ta * 0.7 + ')'; for (var j = 0; j < 21; j++) ctx.fillText(String(j + 1), L.pad + (j + 0.5) * L.colW, L.base + 22); }
-    if (tb > 0) { ctx.fillStyle = 'rgba(206,240,44,' + tb + ')'; for (var b = 0; b < 11; b++) ctx.fillText(b === 10 ? '.8' : String(b + 1), L.pad + (b === 10 ? 10.4 : b + 0.5) * L.bw, L.base + 22); }
+    if (ta > 0) {
+      var named = L.colW >= 48; // wide charts: drug names, the long 5-MeO- ones on two lines; otherwise the drugs are numbered
+      ctx.fillStyle = 'rgba(247,244,236,' + ta * (named ? 0.85 : 0.7) + ')'; if (named) ctx.font = '500 11px Archivo, sans-serif';
+      for (var j = 0; j < 21; j++) {
+        var cxj = L.pad + (j + 0.5) * L.colW, nm = this.DRUGS[j], two = /^5-MeO-/.test(nm);
+        if (!named) { if (L.colW >= 18 || [0, 4, 9, 14, 20].indexOf(j) >= 0) ctx.fillText(String(j + 1), cxj, L.base + 22); } // phones: only some numbers fit
+        else if (two) { ctx.fillText('5-MeO-', cxj, L.base + 16); ctx.fillText(nm.slice(6), cxj, L.base + 28); }
+        else ctx.fillText(nm, cxj, L.base + 16);
+      }
+      ctx.font = '500 11px "IBM Plex Mono", monospace';
+    }
+    if (tb > 0) { ctx.fillStyle = 'rgba(206,240,44,' + tb + ')'; for (var b = 0; b < 11; b++) ctx.fillText(b === 10 ? '.8' : String(b + 1), L.x0 + (L.bc ? b * L.bw + L.bc : (b === 10 ? 10.4 : b + 0.5) * L.bw), L.base + 22); }
     ctx.textAlign = 'left';
   }
   d_mirror() {

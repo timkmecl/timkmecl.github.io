@@ -217,3 +217,15 @@ h2{font-stretch:118%}h3{font-stretch:106%}
 @media (min-width:900px){.parish{height:530px}}
 /* three columns: the court list sits a little lower, for balance with the other two cards */
 @media (min-width:1360px){.court>div:last-child{margin-top:72px}}
+/* the 4,496 / 21 / 10.8 chart is lower on wide screens */
+@media (min-width:900px){.skplot{height:300px!important}}
+/* the ChatGPT timeline: no scrollbar; where it does not fit, its edge fades and a double arrowhead on the line scrolls on (.more, .less from site.js) */
+.tlw{position:relative;margin:-18px 0 -4px -10px}
+.tls{overflow-x:auto;overflow-y:hidden;padding:18px 0 4px 10px;scrollbar-width:none;--l:0px;--r:0px;-webkit-mask:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
+.tls::-webkit-scrollbar{display:none}
+.tlw.more .tls{--r:72px}.tlw.less .tls{--l:48px}
+.tlgo{position:absolute;right:0;top:0;width:72px;height:37px;padding:0;display:flex;align-items:center;justify-content:flex-end;background:linear-gradient(90deg,transparent,#0d0e11 70%) 0 18px/calc(100% - 14px) 1.5px no-repeat;border:0;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.tlgo::after{content:'';position:absolute;inset:0 0 -8px}
+.tlend{flex:0 1 auto;display:flex;flex-direction:column;gap:5px;margin-top:-9px;padding:0 0 0 10px;font-size:12.5px;line-height:1.55}
+.tlend b{font-size:15px;line-height:20px;letter-spacing:.06em}.tlend span{color:#44464c}
+.tlw.more .tlgo{opacity:1;visibility:visible}

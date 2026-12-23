@@ -8,7 +8,8 @@ Plain HTML, CSS and JavaScript. No framework, no build step. Push the folder as 
 | `site.css` | Shared classes, keyframes and phone breakpoints. Most styling is still inline in `index.html`. |
 | `site.js` | The moving parts: the loader, the falls and the loop, every canvas, Still, the Plain view, the phone menu, the NLI tabs, the mirror plot and the receipt. |
 | `fonts/` | Newsreader, Archivo and IBM Plex Mono (woff2), declared at the top of `site.css`. The three that the hero needs are preloaded in `index.html`. |
-| `404.html`, `CNAME`, `robots.txt`, `sitemap.xml`, `.nojekyll`, images | Unchanged from the previous build. |
+| `404.html` | Old-terminal page for wrong addresses: typed text on a canvas, one WebGL shader for the bad lens, plain HTML as the fallback. Uses `fonts/vt323.woff2`. |
+| `CNAME`, `robots.txt`, `sitemap.xml`, `.nojekyll`, images | Unchanged from the previous build. |
 
 ## How the HTML and JS connect
 
@@ -29,4 +30,4 @@ The Plain view is built when it opens, from the page's own text. Anything with `
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. The loader plays once per browser session. To see it again, open a new tab or clear `sessionStorage`.
+Then open http://localhost:8000. The loader plays on a first visit and again when it was last seen over 7 days ago. Add `?intro` or `#intro` to the address to always see it.

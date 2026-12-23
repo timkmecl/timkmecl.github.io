@@ -7,10 +7,10 @@ class Site {
   constructor() {
     var rm = false;
     try { this.mq = window.matchMedia('(prefers-reduced-motion: reduce)'); rm = this.mq.matches; } catch (e) {}
-    var seen = false; try { seen = window.sessionStorage.getItem('kmecl-trained') === '1'; } catch (e) {}
     // a visitor's own Still choice is remembered between visits (reduced-motion users are always still)
     try { var kept = window.localStorage.getItem('kmecl-still'); if (!rm && kept != null) rm = kept === '1'; } catch (e) {}
-    this.state = { nli: 0, still: rm, outside: false, flags: 26, loading: !rm && !seen && !window.location.hash, loaderUp: false };
+    this.state = { nli: 0, still: rm, outside: false, flags: 26, loading: !rm && !!window.playIntro, // decided in index.html, right after the loader
+      loaderUp: false };
     var self = this;
     this.cv = {}; this.dims = {}; this.vis = {};
     this.refFns = {};
@@ -42,7 +42,7 @@ class Site {
       { label: 'Contradicts', col: '#f25422', fg: '#0d0e11', h: 'Moški spi doma.', hEn: 'The man is asleep at home.', e: 'Ne more hkrati igrati na ulici in spati doma.', eEn: 'He can’t be playing in the street and asleep at home.' }
     ];
     this.nliPick = this.NLI.map(function (x, i) { return function () { self.nliUser = true; self.setState({ nli: i }); }; });
-    this.skipLoader = function () { self.endLoader(); };
+    this.skipLoader = function () { self.endLoader(true); };
     this.schRef = function (el) { self.schEl = el; };
     this.wfRef = function (el) { self.wfEl = el; };
     this.puffs = []; this.lastPx = null;
@@ -126,6 +126,14 @@ class Site {
     window.addEventListener('touchstart', this.onTouchS, { passive: true });
     window.addEventListener('touchmove', this.onTouchM, { passive: true });
     window.addEventListener('keydown', this.onKey);
+    // type 404 anywhere: a page that does not exist, so GitHub Pages serves 404.html
+    let typed = '', typedAt = 0;
+    this.onEgg = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || !e.key || e.key.length !== 1 || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '')) return;
+      const now = Date.now(); typed = ((now - typedAt < 1500 ? typed : '') + e.key).slice(-3); typedAt = now;
+      if (typed === '404') { typed = ''; window.location.href = 'https://kmecl.eu/you-typed-404'; }
+    };
+    window.addEventListener('keydown', this.onEgg);
     window.addEventListener('scroll', this.onScroll, { passive: true });
     // phone browser chrome follows the colour block at the top of the screen
     this.tcMeta = document.querySelector('meta[name="theme-color"]');
@@ -171,9 +179,15 @@ class Site {
     if (this.pageEl && !this.state.still) this.pageEl.style.willChange = 'transform'; // own layer from the start, ready for the fall
     this.ldRaf = requestAnimationFrame(step);
   }
-  endLoader() {
+  endLoader(skip) {
     var self = this; if (this.ldDone) return; this.ldDone = true;
-    try { window.sessionStorage.setItem('kmecl-trained', '1'); } catch (e) {}
+    try { window.localStorage.setItem('kmecl-intro-seen', String(Date.now())); } catch (e) {}
+    if (skip) { // Skip: straight to the page, with only a short fade
+      var ld = this.refs.loader; if (this.pageEl) this.pageEl.style.willChange = '';
+      window.scrollTo(0, 0); ld.style.pointerEvents = 'none'; ld.style.transition = 'opacity .18s linear'; ld.style.opacity = '0';
+      this.ldTO = setTimeout(function () { if (self.ldRaf) cancelAnimationFrame(self.ldRaf); self.setState({ loading: false }); }, 190);
+      return;
+    }
     if (this.state.still) {
       if (this.pageEl) this.pageEl.style.willChange = '';
       this.setState({ loaderUp: true });
@@ -274,8 +288,11 @@ class Site {
     // the loss keeps falling: the line from the loader stays, streaking down past the camera
     if (lineQ >= 0 && lineQ < 1 && this.singRect && this.ldTip) {
       var lb = this.singRect.top + this.ldTip[1], lx = this.singRect.left + this.ldTip[0], ly = lb + lineQ * lineQ * (h + 60 - lb), wob = Math.min(9, speed / 400), fi = this.fallIn == null ? 1 : this.fallIn;
-      var topY = -10, k = (1 - fi) * (ly - topY) / (ly - this.singRect.top || 1); // the loader's line, continued to the top of the screen, then upright
-      var topX = lx + (this.singRect.left + this.ldTopX - lx) * k, spT = Math.max(0, 1 - (1 - this.ldSplit) * k);
+      // the loader's line, continued to the top of the screen, then upright
+      var topY = -10, bn = this.ldBend;
+      function bx(y) { return bn && fi < 1 ? lx - bn.b * (Math.exp((ly - y) / bn.L) - 1) * (1 - fi) : lx; }
+      var sg = (1 - this.ldSplit) * (1 - fi) / (ly - this.singRect.top || 1);
+      function sx(y) { return Math.max(0, 1 - sg * (ly - y)); }
       var fa = Math.min(1, (1 - lineQ) / 0.15);
       // once its tip enters the rising blue page, the line thins out and turns from lime to white
       if (this.lnIn == null && pgY != null && ly > pgY) this.lnIn = lineQ;
@@ -285,7 +302,7 @@ class Site {
       ctx.save(); ctx.lineWidth = 2.5 * fa * wk; ctx.globalAlpha = fa;
       [['rgba(242,84,34,' + (0.8 * (1 - cw)) + ')', -wob], ['rgba(26,61,230,' + (0.9 * (1 - cw)) + ')', wob], [col, 0]].forEach(function (cs) {
         ctx.strokeStyle = cs[0]; ctx.beginPath();
-        ctx.moveTo(topX + cs[1] * spT, topY); ctx.lineTo(lx + cs[1], ly); ctx.stroke();
+        for (var n = 0; n <= 24; n++) { var yy = topY + (ly - topY) * n / 24; ctx.lineTo(bx(yy) + cs[1] * sx(yy), yy); } ctx.stroke();
       });
       ctx.fillStyle = col; ctx.beginPath(); ctx.arc(lx, ly, 4 * fa * Math.max(0.35, wk), 0, 6.283); ctx.fill(); ctx.restore();
     }
@@ -299,7 +316,7 @@ class Site {
       // SINGULARITY ACHIEVED carries over from the loader and is left behind as the page rises
       var e = 1 - sing, lift = -e * e * h * 0.9;
       ctx.save(); ctx.translate(sr.left, sr.top + lift); ctx.globalAlpha = sing;
-      this.drawSing(ctx, sr.width, sr.height, 64, sr.width - 88);
+      var sm = this.ldSide(sr.width); this.drawSing(ctx, sr.width, sr.height, 64 + sm, sr.width - 88 - 2 * sm);
       ctx.restore(); ctx.globalAlpha = 1;
     }
     if (alpha <= 0) return;
@@ -315,11 +332,12 @@ class Site {
     ctx.fillText('LOOP №' + (this.loopN || 1) + ' · §∞ → §0 · v = ' + Math.round(speed).toLocaleString('en') + ' px/s', w / 2, h * 0.48 + 38);
     ctx.globalAlpha = 1;
   }
+  ldSide(w) { return Math.max(0, (w - 1200) / 2); } // wide screens: the loader's plot is as wide as the page's content
   drawLoss(el, sec, dt) {
     var dpr = Math.min(window.devicePixelRatio || 1, 2), w = el.offsetWidth, h = el.offsetHeight;
     if (el.width !== Math.floor(w * dpr)) { el.width = Math.floor(w * dpr); el.height = Math.floor(h * dpr); }
     var ctx = el.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-    var T = this.LT, XD = 0.78, SW = 0.011, P0 = T * XD, u = Math.min(1, sec / T), l = 64, r = 24, tp = 96, bt = 48, W = w - l - r, H = h - tp - bt, Y = 5;
+    var T = this.LT, XD = 0.78, SW = 0.011, P0 = T * XD, u = Math.min(1, sec / T), sm = this.ldSide(w), l = 64 + sm, r = 24 + sm, tp = 96, bt = 48, W = w - l - r, H = h - tp - bt, Y = 5;
     if (!this.trnW) {
       var rr = this.rng(21), W = new Float32Array(601), J = new Float32Array(601), wv = 0;
       function gauss() { return (rr() + rr() + rr() + rr() - 2) * 1.2; }
@@ -327,31 +345,37 @@ class Site {
       this.trnW = W; this.trnJ = J;
     }
     var TW = this.trnW, TJ = this.trnJ;
-    function val(x) { var base = 4.7 - 1.1 * x, s = 1 / (1 + Math.exp(-(x - XD) / SW)); return base - (base - 0.02) * s + (TW[Math.round(x * 600)] * 0.42 + TJ[Math.round(x * 600)] * 0.55) * (1 - s); }
+    // wide screens stretch the slow part until it looks flat, so there the loss sinks further and steepens towards the drop
+    var SG = Math.min(1, Math.max(0, (w - 500) / 700));
+    function slow(x) { return 4.7 - 1.1 * x - SG * x * x / (XD * XD); }
+    function val(x) { var base = slow(x), s = 1 / (1 + Math.exp(-(x - XD) / SW)); return base - (base - 0.02) * s + (TW[Math.round(x * 600)] * 0.42 + TJ[Math.round(x * 600)] * 0.55) * Math.max(0, 1 - 2 * s); }
     function trn(x) { return 0.05 + 4.6 * Math.exp(-x * 16); }
     function X(x) { return l + x * W; } function Yp(v) { return tp + (1 - v / Y) * H; }
     // free fall: it takes over at the steepest point of the drop, at the same speed, eases to the falling speed and accelerates
     // straight through zero, so the line never stops or jumps
     var tau = Math.max(0, sec - P0), g = 700, v0 = 280, K = 0.028, x0 = Math.min(u, XD), y0 = Yp(val(x0));
-    var b0 = 4.7 - 1.1 * XD, vD = ((b0 - 0.02) / (4 * SW) + 0.55) / T / Y * H; // speed of the drop at that point, px/s
+    var b0 = slow(XD), vD = ((b0 - 0.02) / (4 * SW) + 0.55 + SG / XD) / T / Y * H; // speed of the drop at that point, px/s
     // the streaks build up from the moment the drop begins
     var sq = Math.min(1, Math.max(0, (sec - P0 + 0.07) / 0.5)), speed = 300 + 1000 * sq * (2 - sq);
     function ease(q) { return 2 * K - (2 * K + q) * Math.exp(-q / K); }
-    function fx(q) { return X(Math.min(1, x0 + 0.05 * q + (1 / T - 0.05) * ease(q))); }
+    // sideways it follows from the depth, so the line keeps getting steeper: it leaves the drop at the drop's own angle and turns upright over DL px
+    var DL = h * 0.6, dx = W / T / vD * DL;
+    function fx(q) { return X(x0) + dx * (1 - Math.exp((y0 - fy(q)) / DL)); }
     function fy(q) { return y0 + v0 * q + 0.5 * g * q * q + (vD - v0) * ease(q); }
     var tipX = tau > 0 ? fx(tau) : X(x0), tipY = tau > 0 ? fy(tau) : y0, loss = (1 - (tipY - tp) / H) * Y, under = tau > 0 && loss < 0;
     // the camera picks the tip up gradually instead of all at once
     var cs = h * 0.06, cam = cs * Math.log(1 + Math.exp((tipY - h * 0.62) / cs)); this.ldCam = cam; this.ldTip = [tipX, tipY - cam];
     // whatever the falling scene does not carry over (header, readouts, chart) fades out before it takes over
     var hud = 1 - Math.min(1, Math.max(0, (cam / h - 0.62) / 0.26)), hd = this.refs.loader && this.refs.loader.firstElementChild; if (hd) hd.style.opacity = hud < 1 ? hud.toFixed(3) : '';
-    // state for the falling scene to start from: speed, where the line leaves the top, how far apart its colours are there
-    this.ldSpeed = speed; this.ldTopX = tipX; this.ldSplit = tau > 0 ? Math.min(1, Math.max(0, (cam - y0) / (tipY - y0))) : 0;
-    if (tau > 0) for (var kt = 60; kt >= 0; kt--) { this.ldTopX = fx(tau * kt / 60); if (fy(tau * kt / 60) < cam) break; }
+    // state for the falling scene to start from: speed, the line's bend, how far apart its colours are at the top
+    this.ldSpeed = speed; this.ldBend = tau > 0 ? { L: DL, b: dx * Math.exp((y0 - tipY) / DL) } : null; this.ldSplit = tau > 0 ? Math.min(1, Math.max(0, (cam - y0) / (tipY - y0))) : 0;
     ctx.save(); ctx.translate(0, -cam); ctx.globalAlpha = hud;
     ctx.font = '11px "IBM Plex Mono", monospace'; ctx.fillStyle = 'rgba(236,233,224,0.75)'; ctx.strokeStyle = 'rgba(247,244,236,0.1)'; ctx.lineWidth = 1;
-    for (var gi = 0; gi <= 5; gi++) { var gy = Yp(gi); ctx.beginPath(); ctx.moveTo(l, gy); ctx.lineTo(l + W, gy); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText(gi.toFixed(1), l - 10, gy + 4); }
-    if (tau > 0) { ctx.globalAlpha = hud * Math.min(1, tau / 0.08); ctx.strokeStyle = 'rgba(242,84,34,0.55)'; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.moveTo(l, Yp(0)); ctx.lineTo(l + W, Yp(0)); ctx.stroke(); ctx.setLineDash([]); ctx.textAlign = 'left'; ctx.fillStyle = '#f25422'; ctx.fillText('LOSS = 0  ·  THIS SHOULD BE A FLOOR', l + 8, Yp(0) - 8); ctx.globalAlpha = hud; }
-    ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(236,233,224,0.75)'; ctx.fillText('STEPS →', l, tp + H + 30);
+    for (var gi = 0; gi <= 5; gi++) { var gy = Yp(gi); if (gi) { ctx.beginPath(); ctx.moveTo(l, gy); ctx.lineTo(l + W, gy); ctx.stroke(); } ctx.textAlign = 'right'; ctx.fillText(gi.toFixed(1), l - 10, gy + 4); }
+    // the floor is there from the start, so there is time to read it before the line falls through
+    ctx.strokeStyle = 'rgba(242,84,34,0.6)'; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.moveTo(l, Yp(0)); ctx.lineTo(l + W, Yp(0)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#f25422'; if (w >= 700) ctx.font = '500 13px "IBM Plex Mono", monospace'; ctx.fillText('LOSS = 0  ·  THIS SHOULD BE A FLOOR', l, Yp(0) + 17);
+    ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(236,233,224,0.75)'; ctx.fillText('STEPS →', l, tp + H + 36);
     function line(f, upto, col, lw) { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); for (var i = 0; i <= 600 * upto; i++) { var x = i / 600; i ? ctx.lineTo(X(x), Yp(f(x))) : ctx.moveTo(X(x), Yp(f(x))); } return ctx; }
     line(trn, u, 'rgba(247,244,236,0.45)', 1.25).stroke();
     ctx.globalAlpha = 1;
@@ -368,7 +392,7 @@ class Site {
         for (var k = 0; k <= 40; k++) { var q = tau * k / 40, qy = fy(q); ctx.lineTo(fx(q) + cs[1] * (qy - y0) / (tipY - y0), qy); } // the colours open out of the line gradually
         ctx.stroke();
       });
-      ctx.fillStyle = '#cef02c'; ctx.beginPath(); ctx.arc(tipX, tipY, 4, 0, 6.283); ctx.fill();
+      ctx.fillStyle = '#cef02c'; ctx.beginPath(); ctx.arc(tipX, tipY, 1.25 + 2.75 * Math.min(1, tau / 0.12), 0, 6.283); ctx.fill();
     }
     ctx.restore();
     // speed streaks: the world rushing up past a falling camera

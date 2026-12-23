@@ -47,7 +47,7 @@
 <canvas class="sch" data-ref="schRef" aria-hidden="true"></canvas>
 <div data-ref="fallWrap" class="off" aria-hidden="true" style="position: fixed; top: 0; left: 0; right: 0; height: 100vh; max-height: 1400px; z-index: 70; pointer-events: none"><canvas class="pc" data-ref="fallRef"></canvas></div>
 <div data-ref="loader" class="off" role="status" aria-label="Loading kmecl.eu" style="position: fixed; top: 0; left: 0; right: 0; height: 100vh; max-height: 1400px; z-index: 70; background: #06070a; color: #f7f4ec; display: flex; flex-direction: column; transform: translateY(0); transition: transform 0.6s cubic-bezier(0.55, 0, 1, 0.45)">
-  <div class="m" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 40px; font-size: 12.5px; letter-spacing: 0.16em; text-transform: uppercase">
+  <div class="m" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 40px; width: 100%; max-width: 1280px; box-sizing: border-box; margin: 0 auto; font-size: 12.5px; letter-spacing: 0.16em; text-transform: uppercase">
     <span>kmecl.eu · training the page</span>
     <button data-click="skipLoader" style="font-family: Archivo, system-ui, sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #f7f4ec; background: transparent; border: 1.5px solid #f7f4ec; padding: 10px 16px; cursor: pointer; min-height: 44px; white-space: nowrap">Skip →</button>
   </div>
@@ -55,7 +55,16 @@
     <canvas class="pc" data-ref="lossRef" aria-hidden="true"></canvas>
   </div>
 </div>
-<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&sessionStorage.getItem('kmecl-trained')!=='1'&&!location.hash&&!/[?&]view=(plain|countable)\b/.test(location.search))document.querySelector('[data-ref="loader"]').classList.remove('off')}catch(e){}</script>
+<script>
+// the intro plays on a first visit and again when it was last seen over 7 days ago; ?intro or #intro always plays it.
+// never with reduced motion, a saved Pause, a link to a section or the Plain view. site.js reads window.playIntro
+(function () {
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var q = location.search, ask = /[?&]intro\b/.test(q) || location.hash === '#intro', age = Date.now() - (+get('kmecl-intro-seen') || 0);
+  window.playIntro = !matchMedia('(prefers-reduced-motion: reduce)').matches && get('kmecl-still') !== '1' && !/[?&]view=(plain|countable)\b/.test(q) && (ask || (!location.hash && !(age >= 0 && age < 7 * 864e5)));
+  if (window.playIntro) document.querySelector('[data-ref="loader"]').classList.remove('off');
+})();
+</script>
 <div data-ref="inside" style="display: contents">
 <div data-ref="pageRef">
 
@@ -361,7 +370,7 @@
         <p style="margin: 0; grid-column: span 2">Interactive visualiser for complex functions: type f(z) and watch it bend a grid of lines in the complex plane. The 3D view lifts each line by its original coordinate, so you can see how the plane folds over itself.</p>
       </div>
       <div class="titem" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px 40px; padding: 28px 0; border-top: 1.5px solid #0d0e11; align-items: baseline">
-        <div style="display: flex; flex-direction: column; gap: 4px"><div class="trow" style="display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap"><a href="https://github.com/timkmecl/wayback-bulk-downloader" style="font-size: 34px; font-weight: 700; letter-spacing: -0.018em; text-decoration: none">wayback-bulk-downloader&nbsp;↗</a><canvas class="mini" data-mini="wayback" aria-hidden="true"></canvas></div><span class="m" style="font-size: 12.5px; color: #3f22c9">PYTHON CLI &amp; LIBRARY · 2025</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div class="trow" style="display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap"><a href="https://github.com/timkmecl/wayback-bulk-downloader" style="font-size: 34px; font-weight: 700; letter-spacing: -0.018em; text-decoration: none">wayback-bulk-downloader&nbsp;↗</a><canvas class="mini" data-mini="wayback" aria-hidden="true"></canvas></div><span class="m" style="font-size: 12.5px; color: #3f22c9">CLI &amp; LIBRARY · 2025</span><span class="m" style="font-size: 12.5px; letter-spacing: 0.02em; color: rgba(13,14,17,0.82)">Python</span></div>
         <p style="margin: 0; grid-column: span 2">Multi-threaded bulk archiving from the Internet Archive.</p>
       </div>
       <div class="titem" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px 40px; padding: 28px 0; border-top: 1.5px solid #0d0e11; align-items: baseline">
@@ -541,6 +550,7 @@
     <div class="m" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-top: 40px; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #ece9e0">
       <span>Tim Kmecl · Ljubljana · <span style="white-space: nowrap">46.05° N 14.51° E</span></span>
       <span>This page cannot prove its own consistency.</span>
+      <a class="forbid" href="https://kmecl.eu/do-not-open?" rel="nofollow">/do-not-open?</a>
     </div>
     <button class="snap" data-click="loopNow" style="align-self: center; display: inline-flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 48px; padding: 14px 22px; min-height: 44px; background: transparent; color: #cef02c; border: 0; cursor: pointer; font-family: Archivo, system-ui, sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none"><span>↺ Loop back to the start</span><span aria-hidden="true" style="font-size: 16px; line-height: 1">↓</span></button>
   </div>

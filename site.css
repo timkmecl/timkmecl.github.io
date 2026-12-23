@@ -104,14 +104,6 @@ a{color:inherit}a:hover{opacity:.78}
 .pname{font-size:46px}
 }
 .pmeta .nw{white-space:nowrap}
-/* §III tools: two columns on large screens, each project stacked (name, details, description) */
-@media (min-width:1100px){
-.tlist{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px}
-.tlist>.titem{grid-template-columns:minmax(0,1fr)!important;align-content:start;row-gap:14px!important}
-.tlist>.titem>*{grid-column:auto!important}
-.tlist>div.titem:nth-last-of-type(-n+2){border-bottom:1.5px solid #0d0e11}
-.tlist>p{grid-column:1/-1}
-}
 /* keep the Chladni plate's caption clear of the tools list where the headline gets shorter (tablets, small laptops) */
 @media (min-width:701px){.tlist{margin-top:max(64px,calc(64px + (1460px - 100vw) * 0.1125))!important}}
 
@@ -196,7 +188,21 @@ h2{font-stretch:118%}h3{font-stretch:106%}
 .mini{display:block;flex:none;width:104px;aspect-ratio:104/60;margin-left:auto}
 .trow{flex-wrap:nowrap!important;min-height:60px}
 @media (max-width:1099px){.mini{width:84px}.trow{min-height:48px}}
-@media (min-width:701px) and (max-width:1099px){.trow>a{font-size:27px!important}.trow{padding-right:10px}.mini{width:76px}}
+/* tools, 800 to 1099px: name and drawing on the left, text on the right */
+@media (min-width:800px) and (max-width:1099px){.tlist>.titem{grid-template-columns:clamp(348px,calc(50% - 32px),568px) minmax(0,1fr)!important;column-gap:40px!important}.tlist>.titem>*{grid-column:auto!important}}
+/* larger: two projects side by side, each stacked (name, details, description) */
+@media (min-width:1100px){
+.tlist{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px}
+.tlist>.titem{grid-template-columns:minmax(0,1fr)!important;align-content:start;row-gap:14px!important}
+.tlist>.titem>*{grid-column:auto!important}
+.tlist>div.titem:nth-last-of-type(-n+2){border-bottom:1.5px solid #0d0e11}
+.tlist>p{grid-column:1/-1}
+}
+/* smaller: name above text in one column */
+@media (max-width:799px){.tlist>.titem{grid-template-columns:minmax(0,1fr)!important}.tlist>.titem>*{grid-column:auto!important}}
+/* the drawing is level with the name and the line under it together, not centred on the name alone */
+@media (min-width:701px){.trow{position:relative;min-height:0!important;padding-right:120px}.trow .mini{position:absolute;right:0;top:3px;width:104px}}
+@media (min-width:800px) and (max-width:1099px){.trow>a{font-size:27px!important}.trow{padding-right:88px}.trow .mini{top:4px;width:76px}}
 @media (max-width:430px){.mini{width:64px}}
 @media (max-width:380px){.trow{gap:8px!important}.trow>a{font-size:23px!important}}
 .mini[data-mini="frog"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent)}
@@ -229,3 +235,7 @@ h2{font-stretch:118%}h3{font-stretch:106%}
 .tlend{flex:0 1 auto;display:flex;flex-direction:column;gap:5px;margin-top:-9px;padding:0 0 0 10px;font-size:12.5px;line-height:1.55}
 .tlend b{font-size:15px;line-height:20px;letter-spacing:.06em}.tlend span{color:#44464c}
 .tlw.more .tlgo{opacity:1;visibility:visible}
+
+/* footer: the link that should not be opened (it leads to 404.html) */
+.forbid { display: inline-block; margin-top: 6px; padding: 13px 16px; font-size: 11px; letter-spacing: 0.08em; text-transform: none; text-decoration: none; color: #3f4148; }
+.forbid:hover, .forbid:focus-visible { color: #cef02c; text-shadow: -3px 0 #ff2a2a, 3px 0 #2a5bff; }

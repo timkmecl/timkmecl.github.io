@@ -7,6 +7,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step. Push the folder as 
 | `index.html` | All the page's text and layout. Edit copy here. |
 | `site.css` | Shared classes, keyframes and phone breakpoints. Most styling is still inline in `index.html`. |
 | `site.js` | The moving parts: the loader, the falls and the loop, every canvas, Still, the Plain view, the phone menu, the NLI tabs, the mirror plot and the receipt. |
+| `fonts/` | Newsreader, Archivo and IBM Plex Mono (woff2), declared at the top of `site.css`. The three that the hero needs are preloaded in `index.html`. |
 | `404.html`, `CNAME`, `robots.txt`, `sitemap.xml`, `.nojekyll`, images | Unchanged from the previous build. |
 
 ## How the HTML and JS connect
